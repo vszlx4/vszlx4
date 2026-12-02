@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="896" height="864" viewBox="0 0 896 864" role="img" style="color-scheme:dark" aria-label="Development activity dashboard">
+<svg xmlns="http://www.w3.org/2000/svg" width="896" height="976" viewBox="0 0 896 976" role="img" style="color-scheme:dark" aria-label="Development activity dashboard">
 <style>text{font-family:'Geist','SF Pro Text','Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums}.num{letter-spacing:-0.02em}</style>
-<rect x="0" y="0" width="896" height="864" rx="0" fill="#0d1117"/>
+<rect x="0" y="0" width="896" height="976" rx="0" fill="#0d1117"/>
 <rect x="24.5" y="24.5" width="847" height="75" rx="6" fill="#161b22" stroke="#30363d"/>
 <text x="44" y="51" font-size="11.5" fill="#9198a1">Total Commits</text>
 <text x="44" y="82" font-size="24" fill="#e6edf3" font-weight="600" class="num">456</text>
@@ -255,14 +255,14 @@
 <text x="620" y="553" font-size="11" fill="#7d8590">Peak Hour</text>
 <text x="782" y="553" font-size="11.5" fill="#e6edf3" font-weight="600" text-anchor="end">15:00</text>
 <text x="790" y="553" font-size="11" fill="#7d8590">UTC+3</text>
-<rect x="24.5" y="580.5" width="847" height="259" rx="6" fill="#161b22" stroke="#30363d"/>
+<rect x="24.5" y="580.5" width="847" height="371" rx="6" fill="#161b22" stroke="#30363d"/>
 <text x="44" y="608" font-size="14" fill="#e6edf3" font-weight="600">Repositories</text>
-<text x="44" y="625" font-size="11.5" fill="#7d8590">Most recent commits first, 6 of 11 shown</text>
-<text x="852" y="608" font-size="11" fill="#7d8590" text-anchor="end">Updated 2 Dec 2026, 10:35 UTC+3</text>
+<text x="44" y="625" font-size="11.5" fill="#7d8590">Most recent commits first, 10 of 11 shown</text>
+<text x="852" y="608" font-size="11" fill="#7d8590" text-anchor="end">Updated 2 Dec 2026, 10:45 UTC+3</text>
 <circle cx="652.04" cy="604" r="3" fill="#3fb950"/>
 <text x="44" y="652" font-size="11" fill="#7d8590">Repository</text>
-<text x="190" y="652" font-size="11" fill="#7d8590">Status</text>
-<text x="268" y="652" font-size="11" fill="#7d8590">Language</text>
+<text x="184" y="652" font-size="11" fill="#7d8590">Status</text>
+<text x="272" y="652" font-size="11" fill="#7d8590">Language</text>
 <text x="408" y="652" font-size="11" fill="#7d8590" text-anchor="end">Commits</text>
 <text x="468" y="652" font-size="11" fill="#7d8590" text-anchor="end">30 Days</text>
 <text x="534" y="652" font-size="11" fill="#7d8590" text-anchor="end">Added</text>
@@ -275,10 +275,10 @@
 <rect x="44" y="677.5" width="7" height="5" rx="1" fill="#7d8590"/>
 <path d="M 45.75 677.50 v -1.25 a 1.75 1.75 0 0 1 3.5 0 v 1.25" fill="none" stroke="#7d8590" stroke-width="1.2"/>
 <text x="55" y="682" font-size="12" fill="#7d8590">atlas</text>
-<rect x="190" y="668" width="68" height="20" rx="2" fill="#3fb950" fill-opacity="0.12" stroke="#3fb950" stroke-opacity="0.3"/>
-<text x="224" y="682" font-size="11" fill="#3fb950" font-weight="500" text-anchor="middle">Active</text>
-<circle cx="272" cy="678" r="4" fill="#d9875a"/>
-<text x="282" y="682" font-size="12" fill="#9198a1">Rust</text>
+<rect x="184" y="668" width="68" height="20" rx="2" fill="#3fb950" fill-opacity="0.12" stroke="#3fb950" stroke-opacity="0.3"/>
+<text x="218" y="682" font-size="11" fill="#3fb950" font-weight="500" text-anchor="middle">Active</text>
+<circle cx="276" cy="678" r="4" fill="#d9875a"/>
+<text x="286" y="682" font-size="12" fill="#9198a1">Rust</text>
 <text x="408" y="682" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">17</text>
 <text x="468" y="682" font-size="12" fill="#e6edf3" text-anchor="end">17</text>
 <text x="534" y="682" font-size="12" fill="#3fb950" text-anchor="end">+54k</text>
@@ -291,10 +291,10 @@
 <rect x="44" y="705.5" width="7" height="5" rx="1" fill="#7d8590"/>
 <path d="M 45.75 705.50 v -1.25 a 1.75 1.75 0 0 1 3.5 0 v 1.25" fill="none" stroke="#7d8590" stroke-width="1.2"/>
 <text x="55" y="710" font-size="12" fill="#7d8590">koppi</text>
-<rect x="190" y="696" width="68" height="20" rx="2" fill="#3fb950" fill-opacity="0.12" stroke="#3fb950" stroke-opacity="0.3"/>
-<text x="224" y="710" font-size="11" fill="#3fb950" font-weight="500" text-anchor="middle">Active</text>
-<circle cx="272" cy="706" r="4" fill="#4a8fe0"/>
-<text x="282" y="710" font-size="12" fill="#9198a1">TypeScript</text>
+<rect x="184" y="696" width="68" height="20" rx="2" fill="#3fb950" fill-opacity="0.12" stroke="#3fb950" stroke-opacity="0.3"/>
+<text x="218" y="710" font-size="11" fill="#3fb950" font-weight="500" text-anchor="middle">Active</text>
+<circle cx="276" cy="706" r="4" fill="#4a8fe0"/>
+<text x="286" y="710" font-size="12" fill="#9198a1">TypeScript</text>
 <text x="408" y="710" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">56</text>
 <text x="468" y="710" font-size="12" fill="#e6edf3" text-anchor="end">56</text>
 <text x="534" y="710" font-size="12" fill="#3fb950" text-anchor="end">+67k</text>
@@ -305,10 +305,10 @@
 <text x="852" y="710" font-size="12" fill="#9198a1" text-anchor="end">1 Dec</text>
 <line x1="44" y1="720.5" x2="852" y2="720.5" stroke="#21262d"/>
 <text x="44" y="738" font-size="12" fill="#e6edf3" font-weight="500">sqwer</text>
-<rect x="190" y="724" width="68" height="20" rx="2" fill="#3fb950" fill-opacity="0.12" stroke="#3fb950" stroke-opacity="0.3"/>
-<text x="224" y="738" font-size="11" fill="#3fb950" font-weight="500" text-anchor="middle">Active</text>
-<circle cx="272" cy="734" r="4" fill="#4a8fe0"/>
-<text x="282" y="738" font-size="12" fill="#9198a1">TypeScript</text>
+<rect x="184" y="724" width="68" height="20" rx="2" fill="#3fb950" fill-opacity="0.12" stroke="#3fb950" stroke-opacity="0.3"/>
+<text x="218" y="738" font-size="11" fill="#3fb950" font-weight="500" text-anchor="middle">Active</text>
+<circle cx="276" cy="734" r="4" fill="#4a8fe0"/>
+<text x="286" y="738" font-size="12" fill="#9198a1">TypeScript</text>
 <text x="408" y="738" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">167</text>
 <text x="468" y="738" font-size="12" fill="#e6edf3" text-anchor="end">71</text>
 <text x="534" y="738" font-size="12" fill="#3fb950" text-anchor="end">+85k</text>
@@ -322,10 +322,10 @@
 <rect x="44" y="761.5" width="7" height="5" rx="1" fill="#7d8590"/>
 <path d="M 45.75 761.50 v -1.25 a 1.75 1.75 0 0 1 3.5 0 v 1.25" fill="none" stroke="#7d8590" stroke-width="1.2"/>
 <text x="55" y="766" font-size="12" fill="#7d8590">_mughram</text>
-<rect x="190" y="752" width="68" height="20" rx="2" fill="#9198a1" fill-opacity="0.07" stroke="#9198a1" stroke-opacity="0.18"/>
-<text x="224" y="766" font-size="11" fill="#9198a1" font-weight="500" text-anchor="middle">On Hold</text>
-<circle cx="272" cy="762" r="4" fill="#cc2f5a"/>
-<text x="282" y="766" font-size="12" fill="#9198a1">HTML</text>
+<rect x="184" y="752" width="68" height="20" rx="2" fill="#ab7df8" fill-opacity="0.12" stroke="#ab7df8" stroke-opacity="0.3"/>
+<text x="218" y="766" font-size="11" fill="#ab7df8" font-weight="500" text-anchor="middle">On Hold</text>
+<circle cx="276" cy="762" r="4" fill="#cc2f5a"/>
+<text x="286" y="766" font-size="12" fill="#9198a1">HTML</text>
 <text x="408" y="766" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">29</text>
 <text x="468" y="766" font-size="12" fill="#7d8590" text-anchor="end">0</text>
 <text x="534" y="766" font-size="12" fill="#3fb950" text-anchor="end">+14k</text>
@@ -338,10 +338,10 @@
 <rect x="44" y="789.5" width="7" height="5" rx="1" fill="#7d8590"/>
 <path d="M 45.75 789.50 v -1.25 a 1.75 1.75 0 0 1 3.5 0 v 1.25" fill="none" stroke="#7d8590" stroke-width="1.2"/>
 <text x="55" y="794" font-size="12" fill="#7d8590">quoted</text>
-<rect x="190" y="780" width="68" height="20" rx="2" fill="#d29922" fill-opacity="0.12" stroke="#d29922" stroke-opacity="0.3"/>
-<text x="224" y="794" font-size="11" fill="#d29922" font-weight="500" text-anchor="middle">Off Track</text>
-<circle cx="272" cy="790" r="4" fill="#4a8fe0"/>
-<text x="282" y="794" font-size="12" fill="#9198a1">TypeScript</text>
+<rect x="184" y="780" width="68" height="20" rx="2" fill="#d29922" fill-opacity="0.12" stroke="#d29922" stroke-opacity="0.3"/>
+<text x="218" y="794" font-size="11" fill="#d29922" font-weight="500" text-anchor="middle">Off Track</text>
+<circle cx="276" cy="790" r="4" fill="#4a8fe0"/>
+<text x="286" y="794" font-size="12" fill="#9198a1">TypeScript</text>
 <text x="408" y="794" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">10</text>
 <text x="468" y="794" font-size="12" fill="#7d8590" text-anchor="end">0</text>
 <text x="534" y="794" font-size="12" fill="#3fb950" text-anchor="end">+9k</text>
@@ -354,10 +354,10 @@
 <rect x="44" y="817.5" width="7" height="5" rx="1" fill="#7d8590"/>
 <path d="M 45.75 817.50 v -1.25 a 1.75 1.75 0 0 1 3.5 0 v 1.25" fill="none" stroke="#7d8590" stroke-width="1.2"/>
 <text x="55" y="822" font-size="12" fill="#7d8590">lumon</text>
-<rect x="190" y="808" width="68" height="20" rx="2" fill="#9198a1" fill-opacity="0.07" stroke="#9198a1" stroke-opacity="0.18"/>
-<text x="224" y="822" font-size="11" fill="#9198a1" font-weight="500" text-anchor="middle">Archived</text>
-<circle cx="272" cy="818" r="4" fill="#f5d547"/>
-<text x="282" y="822" font-size="12" fill="#9198a1">Python</text>
+<rect x="184" y="808" width="68" height="20" rx="2" fill="#9198a1" fill-opacity="0.07" stroke="#9198a1" stroke-opacity="0.18"/>
+<text x="218" y="822" font-size="11" fill="#9198a1" font-weight="500" text-anchor="middle">Archived</text>
+<circle cx="276" cy="818" r="4" fill="#f5d547"/>
+<text x="286" y="822" font-size="12" fill="#9198a1">Python</text>
 <text x="408" y="822" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">89</text>
 <text x="468" y="822" font-size="12" fill="#7d8590" text-anchor="end">0</text>
 <text x="534" y="822" font-size="12" fill="#3fb950" text-anchor="end">+49k</text>
@@ -366,4 +366,63 @@
 <text x="690" y="822" font-size="12" fill="#9198a1" text-anchor="end">44</text>
 <text x="714" y="822" font-size="12" fill="#7d8590">-</text>
 <text x="852" y="822" font-size="12" fill="#9198a1" text-anchor="end">17 Aug</text>
+<line x1="44" y1="832.5" x2="852" y2="832.5" stroke="#21262d"/>
+<rect x="44" y="845.5" width="7" height="5" rx="1" fill="#7d8590"/>
+<path d="M 45.75 845.50 v -1.25 a 1.75 1.75 0 0 1 3.5 0 v 1.25" fill="none" stroke="#7d8590" stroke-width="1.2"/>
+<text x="55" y="850" font-size="12" fill="#7d8590">vstg-website</text>
+<rect x="184" y="836" width="68" height="20" rx="2" fill="#9198a1" fill-opacity="0.07" stroke="#9198a1" stroke-opacity="0.18"/>
+<text x="218" y="850" font-size="11" fill="#9198a1" font-weight="500" text-anchor="middle">Idle</text>
+<circle cx="276" cy="846" r="4" fill="#e8c547"/>
+<text x="286" y="850" font-size="12" fill="#9198a1">JavaScript</text>
+<text x="408" y="850" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">10</text>
+<text x="468" y="850" font-size="12" fill="#7d8590" text-anchor="end">0</text>
+<text x="534" y="850" font-size="12" fill="#3fb950" text-anchor="end">+9.8k</text>
+<text x="598" y="850" font-size="12" fill="#f85149" text-anchor="end">−1.2k</text>
+<text x="642" y="850" font-size="12" fill="#9198a1" text-anchor="end">0</text>
+<text x="690" y="850" font-size="12" fill="#9198a1" text-anchor="end">0</text>
+<text x="714" y="850" font-size="12" fill="#7d8590">-</text>
+<text x="852" y="850" font-size="12" fill="#9198a1" text-anchor="end">29 Jul</text>
+<line x1="44" y1="860.5" x2="852" y2="860.5" stroke="#21262d"/>
+<text x="44" y="878" font-size="12" fill="#e6edf3" font-weight="500">VSTG</text>
+<rect x="184" y="864" width="68" height="20" rx="2" fill="#4493f8" fill-opacity="0.12" stroke="#4493f8" stroke-opacity="0.3"/>
+<text x="218" y="878" font-size="11" fill="#4493f8" font-weight="500" text-anchor="middle">Production</text>
+<circle cx="276" cy="874" r="4" fill="#f5d547"/>
+<text x="286" y="878" font-size="12" fill="#9198a1">Python</text>
+<text x="408" y="878" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">20</text>
+<text x="468" y="878" font-size="12" fill="#7d8590" text-anchor="end">0</text>
+<text x="534" y="878" font-size="12" fill="#3fb950" text-anchor="end">+3.7k</text>
+<text x="598" y="878" font-size="12" fill="#f85149" text-anchor="end">−99</text>
+<text x="642" y="878" font-size="12" fill="#9198a1" text-anchor="end">0</text>
+<text x="690" y="878" font-size="12" fill="#9198a1" text-anchor="end">7</text>
+<circle cx="718" cy="874" r="3.5" fill="#3fb950"/>
+<text x="727" y="878" font-size="12" fill="#9198a1">Passed</text>
+<text x="852" y="878" font-size="12" fill="#9198a1" text-anchor="end">27 Jul</text>
+<line x1="44" y1="888.5" x2="852" y2="888.5" stroke="#21262d"/>
+<text x="44" y="906" font-size="12" fill="#e6edf3" font-weight="500">humantime</text>
+<rect x="184" y="892" width="68" height="20" rx="2" fill="#9198a1" fill-opacity="0.07" stroke="#9198a1" stroke-opacity="0.18"/>
+<text x="218" y="906" font-size="11" fill="#9198a1" font-weight="500" text-anchor="middle">Stable</text>
+<circle cx="276" cy="902" r="4" fill="#f5d547"/>
+<text x="286" y="906" font-size="12" fill="#9198a1">Python</text>
+<text x="408" y="906" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">8</text>
+<text x="468" y="906" font-size="12" fill="#7d8590" text-anchor="end">0</text>
+<text x="534" y="906" font-size="12" fill="#3fb950" text-anchor="end">+1.2k</text>
+<text x="598" y="906" font-size="12" fill="#f85149" text-anchor="end">−235</text>
+<text x="642" y="906" font-size="12" fill="#9198a1" text-anchor="end">0</text>
+<text x="690" y="906" font-size="12" fill="#9198a1" text-anchor="end">0</text>
+<text x="714" y="906" font-size="12" fill="#7d8590">-</text>
+<text x="852" y="906" font-size="12" fill="#9198a1" text-anchor="end">1 Jul</text>
+<line x1="44" y1="916.5" x2="852" y2="916.5" stroke="#21262d"/>
+<text x="44" y="934" font-size="12" fill="#e6edf3" font-weight="500">pendulumium</text>
+<rect x="184" y="920" width="68" height="20" rx="2" fill="#4493f8" fill-opacity="0.12" stroke="#4493f8" stroke-opacity="0.3"/>
+<text x="218" y="934" font-size="11" fill="#4493f8" font-weight="500" text-anchor="middle">Production</text>
+<circle cx="276" cy="930" r="4" fill="#f5d547"/>
+<text x="286" y="934" font-size="12" fill="#9198a1">Python</text>
+<text x="408" y="934" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">47</text>
+<text x="468" y="934" font-size="12" fill="#7d8590" text-anchor="end">0</text>
+<text x="534" y="934" font-size="12" fill="#3fb950" text-anchor="end">+4.6k</text>
+<text x="598" y="934" font-size="12" fill="#f85149" text-anchor="end">−447</text>
+<text x="642" y="934" font-size="12" fill="#9198a1" text-anchor="end">0</text>
+<text x="690" y="934" font-size="12" fill="#9198a1" text-anchor="end">14</text>
+<text x="714" y="934" font-size="12" fill="#7d8590">-</text>
+<text x="852" y="934" font-size="12" fill="#9198a1" text-anchor="end">3 Jun</text>
 </svg>
