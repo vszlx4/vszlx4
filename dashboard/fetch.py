@@ -17,7 +17,7 @@ import urllib.request
 API = 'https://api.github.com'
 TEST_PATH = re.compile(r'(^|/)(tests?|e2e|__tests__)/|(_test|\.test|\.spec)\.\w+$|(^|/)test_\w+\.py$')
 FILES_PER_RUN = 1500  # REST budget for uncached commits in one run; the rest are fetched next run
-MAX_RUN_PAGES = 10  # Actions runs per repository: the newest 1,000 at most
+MAX_RUN_PAGES = 50  # Actions runs per repository: the newest 5,000 at most
 PAGE_FILES = 300  # GitHub lists at most this many files per page of a commit
 CACHE_VERSION = 2  # 2: file lists span every page of a commit
 
