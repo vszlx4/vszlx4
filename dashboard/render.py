@@ -102,17 +102,23 @@ class D(ch.Svg):
                 stroke=fill, stroke_opacity=0.3 if tone else 0.18)
         self.tx(x + width / 2, y + 14, label, 11, tone or T['text2'], 500, 'middle')
 
+    def dot_label(self, x_right, y, label, size, fill, dot, weight=None):
+        """Status dot and label in one right-aligned text element, so the browser keeps the gap and the right edge exact."""
+        self.o.append('<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" text-anchor="end"{w}>'
+                      '<tspan fill="{dot}" font-size="{ds}" dy="-1">\u25cf</tspan><tspan dx="5" dy="1">{label}</tspan></text>'.format(
+                          x=ch._num(x_right), y=ch._num(y), size=size, fill=fill, w=' font-weight="{}"'.format(weight) if weight else '',
+                          dot=dot, ds=ch._num(size * 0.7), label=ch.esc(label)))
+
     def legend(self, x_right, y, items):
-        x = x_right
-        for label, color, dashed in reversed(items):
-            x -= tw(label, 11)
-            self.tx(x, y, label, 11, T['text2'])
-            x -= 14
-            if dashed:
-                self.el('line', x1=x, y1=y - 4, x2=x + 10, y2=y - 4, stroke=color, stroke_width=1.5, stroke_dasharray='3 2')
-            else:
-                self.el('circle', cx=x + 4, cy=y - 4, r=4, fill=color)
-            x -= 16
+        """Legend items (label, colour, dashed) in one right-aligned text element, so it ends exactly on x_right like the
+        card's other content. A dot marks a solid series and a dash pair a dashed one."""
+        parts = []
+        for i, (label, color, dashed) in enumerate(items):
+            marker = ('<tspan fill="{c}" font-size="11"{dx} dy="-0.5" letter-spacing="1">\u2013\u2013</tspan>' if dashed else
+                      '<tspan fill="{c}" font-size="8" dy="-1"{dx}>\u25cf</tspan>').format(c=color, dx=' dx="16"' if i else '')
+            parts.append(marker + '<tspan dx="5" dy="{}">{}</tspan>'.format(0.5 if dashed else 1, ch.esc(label)))
+        self.o.append('<text x="{}" y="{}" font-size="11" fill="{}" text-anchor="end">{}</text>'.format(
+            ch._num(x_right), ch._num(y), T['text2'], ''.join(parts)))
 
 
 def monotone(points):
@@ -336,8 +342,7 @@ def draw(m):
     if last:
         ok = last[1] == 'success'
         label = ('Passed' if ok else 'Failed') + ', ' + day(last[0].astimezone(now.tzinfo))
-        s.tx(x + w - P, y + 92, label, 12, T['text'], 500, 'end')
-        s.el('circle', cx=x + w - P - tw(label, 12) - 10, cy=y + 88, r=3.5, fill=T['green'] if ok else T['red'])
+        s.dot_label(x + w - P, y + 92, label, 12, T['text'], T['green'] if ok else T['red'], 500)
     else:
         s.tx(x + w - P, y + 92, 'None', 12, T['muted'], anchor='end')
     sx0, sx1, st, sb = x + P, x + w - P, y + 108, y + 144
@@ -421,8 +426,7 @@ def draw(m):
     total = len(m['repo_table'])
     s.card(x, y, w, h, 'Repositories', 'Most recent commits first' + ('' if total == len(rows) else ', {} of {} shown'.format(len(rows), total)))
     upd = 'Updated {} {}'.format(stamp(now), m['tz_label'])
-    s.tx(x + w - P, y + 28, upd, 11, T['muted'], anchor='end')
-    s.el('circle', cx=x + w - P - tw(upd, 11) - 9, cy=y + 24, r=3, fill=T['green'])
+    s.dot_label(x + w - P, y + 28, upd, 11, T['muted'], T['green'])
     X = dict(name=x + P, status=x + 160, lang=x + 248,  # a 20px gap between the status tags and the language dots
              commits=x + 384, d30=x + 444, added=x + 510, deleted=x + 574,
              prs=x + 618, tests=x + 666, ci=x + 690, last=x + w - P)
