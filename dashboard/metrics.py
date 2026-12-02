@@ -5,7 +5,7 @@ Inputs (a data directory written by fetch.py; never committed, because it holds 
   commits.json                  one record per authored commit: repo, date (ISO, with offset), subject, files [path, +, -]
   repos.json                    repositories the token can see (REST)
   languages.json                bytes of code per language, per repository with authored commits (GitHub's language stats)
-  runs_<repo>.json, iss_<repo>.json, tests.json   Actions runs, issues/PRs and test-file counts per owned public repository
+  runs_<repo>.json, iss_<repo>.json, tests.json   Actions runs, issues/PRs and test-file counts per owned repository
 """
 import json
 import os
@@ -13,9 +13,9 @@ import re
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 
+# Files left out of line counts: lock files, generated snapshots and bundles, and plain-text data such as word lists
 EXCLUDE = re.compile(r'(^|/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|poetry\.lock|Cargo\.lock|uv\.lock)$'
-                     r'|(^|/)meta/\d+_snapshot\.json$|\.min\.(js|css)$|\.map$')
-SIZE_BUCKETS = [('1-10', 1, 10), ('11-50', 11, 50), ('51-200', 51, 200), ('201-1k', 201, 1000), ('1k-5k', 1001, 5000), ('5k+', 5001, None)]
+                     r'|(^|/)meta/\d+_snapshot\.json$|\.min\.(js|css)$|\.map$|\.txt$', re.IGNORECASE)
 AUTOMATED_RUN = ('Graph Update', 'pip in', 'npm in', 'github_actions in', 'Dependabot')
 TYPES = ['Feature', 'Fix', 'Refactor', 'Test', 'Docs', 'Maintenance']
 _PREFIX = {'feat': 'Feature', 'feature': 'Feature', 'fix': 'Fix', 'bugfix': 'Fix', 'hotfix': 'Fix', 'refactor': 'Refactor',
@@ -71,8 +71,9 @@ def _months(first, last):
 
 
 def build(data_dir, now=None):
-    repos = [r for r in _load(os.path.join(data_dir, 'repos.json'), []) if not r.get('fork')]
-    public = {r['name']: r for r in repos if not r.get('private')}
+    repos = {r['name']: r for r in _load(os.path.join(data_dir, 'repos.json'), []) if not r.get('fork')}
+    user = _load(os.path.join(data_dir, 'user.json'), {}) or {}
+    login = (user.get('login') or '').lower()
     commits = _load(os.path.join(data_dir, 'commits.json'), [])
     for c in commits:
         c['dt'] = datetime.fromisoformat(c['date'])
@@ -88,15 +89,7 @@ def build(data_dir, now=None):
     m['tz_label'] = 'UTC{}{}'.format('-' if mins < 0 else '+', abs(mins) // 60) + (':{:02d}'.format(abs(mins) % 60) if mins % 60 else '')
 
     # ---- totals
-    sizes = sorted(c['add'] + c['del'] for c in commits)
-    repo_names = sorted({c['repo'] for c in commits})
-    t = m['totals'] = dict(
-        commits=len(commits), added=sum(c['add'] for c in commits), removed=sum(c['del'] for c in commits),
-        active_days=len({c['dt'].date() for c in commits}), span_days=(now.date() - first.date()).days + 1,
-        median_size=sizes[len(sizes) // 2] if sizes else 0, p90_size=sizes[int(len(sizes) * 0.9)] if sizes else 0,
-        largest=sizes[-1] if sizes else 0)
-    t['changed'] = t['added'] + t['removed']
-    m['sizes'] = [(label, sum(1 for s in sizes if s >= lo and (hi is None or s <= hi))) for label, lo, hi in SIZE_BUCKETS]
+    m['totals'] = dict(commits=len(commits), added=sum(c['add'] for c in commits), removed=sum(c['del'] for c in commits))
 
     # ---- months: commits and commit types
     per = defaultdict(lambda: dict(commits=0, types=Counter()))
@@ -114,13 +107,6 @@ def build(data_dir, now=None):
     m['languages'] = dict(order=top + (['Other'] if len(lang_total) > len(top) else []), totals=lang_total, top=top,
                           repos=sum(1 for v in by_repo.values() if v))
 
-    # ---- weekly series (Monday-start weeks) from the first commit's week to this week
-    wk0 = (first - timedelta(days=first.weekday())).date()
-    weekly = [0] * ((now.date() - wk0).days // 7 + 1)
-    for c in commits:
-        weekly[(c['dt'].date() - wk0).days // 7] += 1
-    m['weekly'] = [(wk0 + timedelta(weeks=i), v) for i, v in enumerate(weekly)]
-
     # ---- last 30 days against the 30 days before them, day by day (oldest first, today last)
     today = now.date()
     by_day = Counter(c['dt'].date() for c in commits)
@@ -129,7 +115,7 @@ def build(data_dir, now=None):
 
     def window(start, end):
         cs = [c for c in commits if start <= c['dt'].date() <= end]
-        return dict(commits=len(cs), changed=sum(c['add'] + c['del'] for c in cs), days=len({c['dt'].date() for c in cs}))
+        return dict(commits=len(cs), days=len({c['dt'].date() for c in cs}))
     m['momentum'] = dict(last=window(today - timedelta(days=29), today), prev=window(today - timedelta(days=59), today - timedelta(days=30)))
 
     # ---- records: streaks, busiest day and month, most active weekday, peak hour
@@ -153,22 +139,19 @@ def build(data_dir, now=None):
         busiest_day=busiest_day, busiest_month=busiest_month,
         weekday=weekdays.most_common(1)[0] if weekdays else None, hour=hours.most_common(1)[0] if hours else None)
 
-    user = _load(os.path.join(data_dir, 'user.json'), {}) or {}
     m['joined'] = _time(user['created_at']) if user.get('created_at') else None
 
-    # ---- repositories: public ones by name, private ones pooled
-    rows = []
-    for name in repo_names:
-        cs = [c for c in commits if c['repo'] == name]
-        rows.append(dict(name=name, commits=len(cs), added=sum(c['add'] for c in cs), last=max(c['dt'] for c in cs)))
-    private = [r for r in rows if r['name'] not in public]
-    m['repo_private'] = dict(count=len(private), commits=sum(r['commits'] for r in private), added=sum(r['added'] for r in private),
-                             last=max((r['last'] for r in private), default=None))
+    # ---- repositories with authored commits, public and private
     tests = _load(os.path.join(data_dir, 'tests.json'), {}) or {}
     m['repo_table'], m['ci_runs'], m['prs'] = [], [], []
     durations = []
     concl = Counter()
-    for r in (r for r in rows if r['name'] in public):
+    for name in sorted({c['repo'] for c in commits}):
+        cs = [c for c in commits if c['repo'] == name]
+        meta = repos.get(name, {})
+        r = dict(name=name, commits=len(cs), added=sum(c['add'] for c in cs), last=max(c['dt'] for c in cs),
+                 private=bool(meta.get('private')), archived=bool(meta.get('archived')), language=meta.get('language'),
+                 test_files=tests.get(name))
         runs = [x for x in (_load(os.path.join(data_dir, 'runs_{}.json'.format(r['name'])), {}) or {}).get('workflow_runs', [])
                 if x.get('event') != 'dynamic' and not x.get('name', '').startswith(AUTOMATED_RUN)]  # repo-defined workflows only
         concl.update(x.get('conclusion') for x in runs)
@@ -176,10 +159,10 @@ def build(data_dir, now=None):
         durations += [(_time(x['updated_at']) - _time(x['run_started_at'])).total_seconds()
                       for x in runs if x.get('run_started_at') and x.get('conclusion') in ('success', 'failure')]
         for x in _load(os.path.join(data_dir, 'iss_{}.json'.format(r['name'])), []) or []:
-            if 'pull_request' in x:
+            if 'pull_request' in x and (x.get('user') or {}).get('login', '').lower() == login:  # your PRs, not bots'
                 merged = x['pull_request'].get('merged_at')
                 m['prs'].append(dict(repo=r['name'], state=x['state'], merged=_time(merged) if merged else None))
-        m['repo_table'].append(dict(r, language=public[r['name']].get('language') or '-', test_files=tests.get(r['name'])))
+        m['repo_table'].append(r)
     durations.sort()
     m['runs'] = dict(success=concl['success'], failure=concl['failure'], skipped=concl['skipped'],
                      median=durations[len(durations) // 2] if durations else None)
