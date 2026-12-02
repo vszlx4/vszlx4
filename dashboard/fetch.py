@@ -97,6 +97,15 @@ class GitHub:
         return data['data']
 
 
+def _optional(call, what):
+    """call(), or None when the token may not read it (e.g. Actions on a private repository without that permission)."""
+    try:
+        return call()
+    except RuntimeError as e:
+        print('  {} unavailable: {}'.format(what, e), flush=True)
+        return None
+
+
 def _dump(path, obj):
     with open(path, 'w', encoding='utf-8') as f:
         json.dump(obj, f)
@@ -178,11 +187,18 @@ def collect(token, login, out_dir, files_cache):
         if r['owner']['login'].lower() != login.lower() or r['name'] not in mine:
             continue
         full, name = r['full_name'], r['name']
-        runs = gh.pages('/repos/{}/actions/runs?per_page=100'.format(full), 'workflow_runs', MAX_RUN_PAGES)
-        _dump(os.path.join(out_dir, 'runs_{}.json'.format(name)), {'workflow_runs': runs})
-        _dump(os.path.join(out_dir, 'iss_{}.json'.format(name)), gh.pages('/repos/{}/issues?state=all&per_page=100'.format(full)))
-        tree = gh.rest('/repos/{}/git/trees/{}?recursive=1'.format(full, urllib.parse.quote(r.get('default_branch') or 'main'))) or {}
-        tests[name] = sum(1 for t in tree.get('tree', []) if t.get('type') == 'blob' and TEST_PATH.search(t['path']))
+        # each is skipped on its own when the token may not read it, and the panel then shows "-"
+        runs = _optional(lambda: gh.pages('/repos/{}/actions/runs?per_page=100'.format(full), 'workflow_runs', MAX_RUN_PAGES),
+                         'Actions runs')
+        if runs is not None:
+            _dump(os.path.join(out_dir, 'runs_{}.json'.format(name)), {'workflow_runs': runs})
+        issues = _optional(lambda: gh.pages('/repos/{}/issues?state=all&per_page=100'.format(full)), 'Issues and PRs')
+        if issues is not None:
+            _dump(os.path.join(out_dir, 'iss_{}.json'.format(name)), issues)
+        tree = _optional(lambda: gh.rest('/repos/{}/git/trees/{}?recursive=1'.format(
+            full, urllib.parse.quote(r.get('default_branch') or 'main'))) or {}, 'File tree')
+        if tree is not None:
+            tests[name] = sum(1 for t in tree.get('tree', []) if t.get('type') == 'blob' and TEST_PATH.search(t['path']))
     _dump(os.path.join(out_dir, 'tests.json'), tests)
     print('{} commits, {} API calls'.format(len(commits), gh.calls), flush=True)
 

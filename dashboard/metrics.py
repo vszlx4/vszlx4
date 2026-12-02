@@ -158,10 +158,12 @@ def build(data_dir, now=None):
         m['ci_runs'] += [(_time(x['created_at']), x.get('conclusion')) for x in runs]
         durations += [(_time(x['updated_at']) - _time(x['run_started_at'])).total_seconds()
                       for x in runs if x.get('run_started_at') and x.get('conclusion') in ('success', 'failure')]
-        for x in _load(os.path.join(data_dir, 'iss_{}.json'.format(r['name'])), []) or []:
+        issues = _load(os.path.join(data_dir, 'iss_{}.json'.format(r['name'])))  # None when it could not be read
+        for x in issues or []:
             if 'pull_request' in x and (x.get('user') or {}).get('login', '').lower() == login:  # your PRs, not bots'
                 merged = x['pull_request'].get('merged_at')
                 m['prs'].append(dict(repo=r['name'], state=x['state'], merged=_time(merged) if merged else None))
+        r['merged_prs'] = None if issues is None else sum(1 for p in m['prs'] if p['repo'] == name and p['merged'])
         m['repo_table'].append(r)
     durations.sort()
     m['runs'] = dict(success=concl['success'], failure=concl['failure'], skipped=concl['skipped'],
