@@ -202,7 +202,7 @@
 <text x="718" y="622" font-size="12" fill="#1f2328">Dec 2025 - Dec 2026</text>
 <text x="620" y="646" font-size="12" fill="#6e7781">Updated</text>
 <circle cx="706" cy="642" r="3.5" fill="#1a7f37"/>
-<text x="718" y="646" font-size="12" fill="#1f2328" class="stamp">2 Dec 2026, 10:05</text>
+<text x="718" y="646" font-size="12" fill="#1f2328" class="stamp">2 Dec 2026, 10:07</text>
 <rect x="24.5" y="688.5" width="559" height="287" rx="16" fill="#f6f8fa" stroke="#d1d9e0"/>
 <text x="44" y="720" font-size="14" fill="#1f2328" font-weight="600">Repositories</text>
 <text x="44" y="738" font-size="11.5" fill="#6e7781">Most recent commits first, 6 of 11 shown</text>
@@ -215,9 +215,9 @@
 <text x="490" y="768" font-size="11" fill="#6e7781" text-anchor="end">Tests</text>
 <text x="564" y="768" font-size="11" fill="#6e7781" text-anchor="end">Last Commit</text>
 <line x1="44" y1="778.5" x2="564" y2="778.5" stroke="#d1d9e0"/>
-<rect x="44" y="795.5" width="9" height="7" rx="1.5" fill="#6e7781"/>
-<path d="M 46.0 795.5 v -2 a 2.5 2.5 0 0 1 5 0 v 2" fill="none" stroke="#6e7781" stroke-width="1.4"/>
-<text x="58" y="802" font-size="12" fill="#6e7781">atlas</text>
+<rect x="44" y="797.5" width="7" height="5" rx="1" fill="#6e7781"/>
+<path d="M 45.75 797.50 v -1.25 a 1.75 1.75 0 0 1 3.5 0 v 1.25" fill="none" stroke="#6e7781" stroke-width="1.2"/>
+<text x="55" y="802" font-size="12" fill="#6e7781">atlas</text>
 <rect x="156" y="788" width="56" height="20" rx="2" fill="#1a7f37" fill-opacity="0.12" stroke="#1a7f37" stroke-opacity="0.3"/>
 <text x="184" y="802" font-size="11" fill="#1a7f37" font-weight="500" text-anchor="middle">Active</text>
 <circle cx="234" cy="798" r="4" fill="#bc4c00"/>
@@ -228,9 +228,9 @@
 <text x="490" y="802" font-size="12" fill="#59636e" text-anchor="end">32</text>
 <text x="564" y="802" font-size="12" fill="#59636e" text-anchor="end">2 Dec</text>
 <line x1="44" y1="813.5" x2="564" y2="813.5" stroke="#e6eaef"/>
-<rect x="44" y="825.5" width="9" height="7" rx="1.5" fill="#6e7781"/>
-<path d="M 46.0 825.5 v -2 a 2.5 2.5 0 0 1 5 0 v 2" fill="none" stroke="#6e7781" stroke-width="1.4"/>
-<text x="58" y="832" font-size="12" fill="#6e7781">koppi</text>
+<rect x="44" y="827.5" width="7" height="5" rx="1" fill="#6e7781"/>
+<path d="M 45.75 827.50 v -1.25 a 1.75 1.75 0 0 1 3.5 0 v 1.25" fill="none" stroke="#6e7781" stroke-width="1.2"/>
+<text x="55" y="832" font-size="12" fill="#6e7781">koppi</text>
 <rect x="156" y="818" width="56" height="20" rx="2" fill="#1a7f37" fill-opacity="0.12" stroke="#1a7f37" stroke-opacity="0.3"/>
 <text x="184" y="832" font-size="11" fill="#1a7f37" font-weight="500" text-anchor="middle">Active</text>
 <circle cx="234" cy="828" r="4" fill="#0969da"/>
@@ -252,9 +252,9 @@
 <text x="490" y="862" font-size="12" fill="#59636e" text-anchor="end">77</text>
 <text x="564" y="862" font-size="12" fill="#59636e" text-anchor="end">25 Nov</text>
 <line x1="44" y1="873.5" x2="564" y2="873.5" stroke="#e6eaef"/>
-<rect x="44" y="885.5" width="9" height="7" rx="1.5" fill="#6e7781"/>
-<path d="M 46.0 885.5 v -2 a 2.5 2.5 0 0 1 5 0 v 2" fill="none" stroke="#6e7781" stroke-width="1.4"/>
-<text x="58" y="892" font-size="12" fill="#6e7781">_mughram</text>
+<rect x="44" y="887.5" width="7" height="5" rx="1" fill="#6e7781"/>
+<path d="M 45.75 887.50 v -1.25 a 1.75 1.75 0 0 1 3.5 0 v 1.25" fill="none" stroke="#6e7781" stroke-width="1.2"/>
+<text x="55" y="892" font-size="12" fill="#6e7781">_mughram</text>
 <rect x="156" y="878" width="56" height="20" rx="2" fill="#59636e" fill-opacity="0.07" stroke="#59636e" stroke-opacity="0.18"/>
 <text x="184" y="892" font-size="11" fill="#59636e" font-weight="500" text-anchor="middle">Stable</text>
 <circle cx="234" cy="888" r="4" fill="#a0114a"/>
@@ -265,9 +265,9 @@
 <text x="490" y="892" font-size="12" fill="#59636e" text-anchor="end">0</text>
 <text x="564" y="892" font-size="12" fill="#59636e" text-anchor="end">4 Oct</text>
 <line x1="44" y1="903.5" x2="564" y2="903.5" stroke="#e6eaef"/>
-<rect x="44" y="915.5" width="9" height="7" rx="1.5" fill="#6e7781"/>
-<path d="M 46.0 915.5 v -2 a 2.5 2.5 0 0 1 5 0 v 2" fill="none" stroke="#6e7781" stroke-width="1.4"/>
-<text x="58" y="922" font-size="12" fill="#6e7781">quoted</text>
+<rect x="44" y="917.5" width="7" height="5" rx="1" fill="#6e7781"/>
+<path d="M 45.75 917.50 v -1.25 a 1.75 1.75 0 0 1 3.5 0 v 1.25" fill="none" stroke="#6e7781" stroke-width="1.2"/>
+<text x="55" y="922" font-size="12" fill="#6e7781">quoted</text>
 <rect x="156" y="908" width="56" height="20" rx="2" fill="#59636e" fill-opacity="0.07" stroke="#59636e" stroke-opacity="0.18"/>
 <text x="184" y="922" font-size="11" fill="#59636e" font-weight="500" text-anchor="middle">Stable</text>
 <circle cx="234" cy="918" r="4" fill="#0969da"/>
@@ -278,9 +278,9 @@
 <text x="490" y="922" font-size="12" fill="#59636e" text-anchor="end">0</text>
 <text x="564" y="922" font-size="12" fill="#59636e" text-anchor="end">8 Sep</text>
 <line x1="44" y1="933.5" x2="564" y2="933.5" stroke="#e6eaef"/>
-<rect x="44" y="945.5" width="9" height="7" rx="1.5" fill="#6e7781"/>
-<path d="M 46.0 945.5 v -2 a 2.5 2.5 0 0 1 5 0 v 2" fill="none" stroke="#6e7781" stroke-width="1.4"/>
-<text x="58" y="952" font-size="12" fill="#6e7781">lumon</text>
+<rect x="44" y="947.5" width="7" height="5" rx="1" fill="#6e7781"/>
+<path d="M 45.75 947.50 v -1.25 a 1.75 1.75 0 0 1 3.5 0 v 1.25" fill="none" stroke="#6e7781" stroke-width="1.2"/>
+<text x="55" y="952" font-size="12" fill="#6e7781">lumon</text>
 <rect x="156" y="938" width="56" height="20" rx="2" fill="#59636e" fill-opacity="0.07" stroke="#59636e" stroke-opacity="0.18"/>
 <text x="184" y="952" font-size="11" fill="#59636e" font-weight="500" text-anchor="middle">Archived</text>
 <circle cx="234" cy="948" r="4" fill="#9a6700"/>
