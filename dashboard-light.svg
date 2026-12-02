@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="896" height="1146" viewBox="0 0 896 1146" role="img" style="color-scheme:light" aria-label="Development activity dashboard">
+<svg xmlns="http://www.w3.org/2000/svg" width="896" height="1000" viewBox="0 0 896 1000" role="img" style="color-scheme:light" aria-label="Development activity dashboard">
 <style>text{font-family:'Geist','SF Pro Text','Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums}</style>
-<rect x="0" y="0" width="896" height="1146" rx="0" fill="#ffffff"/>
+<rect x="0" y="0" width="896" height="1000" rx="0" fill="#ffffff"/>
 <rect x="24.5" y="24.5" width="415" height="87" rx="16" fill="#f6f8fa" stroke="#d1d9e0"/>
 <text x="44" y="54" font-size="12" fill="#59636e">Total Commits</text>
 <text x="44" y="90" font-size="24" fill="#1f2328" font-weight="600">456</text>
@@ -202,10 +202,10 @@
 <text x="718" y="622" font-size="12" fill="#1f2328">Dec 2025 - Dec 2026</text>
 <text x="620" y="646" font-size="12" fill="#6e7781">Updated</text>
 <circle cx="706" cy="642" r="3.5" fill="#1a7f37"/>
-<text x="718" y="646" font-size="12" fill="#1f2328" class="stamp">2 Dec 2026, 10:03</text>
-<rect x="24.5" y="688.5" width="559" height="433" rx="16" fill="#f6f8fa" stroke="#d1d9e0"/>
+<text x="718" y="646" font-size="12" fill="#1f2328" class="stamp">2 Dec 2026, 10:05</text>
+<rect x="24.5" y="688.5" width="559" height="287" rx="16" fill="#f6f8fa" stroke="#d1d9e0"/>
 <text x="44" y="720" font-size="14" fill="#1f2328" font-weight="600">Repositories</text>
-<text x="44" y="738" font-size="11.5" fill="#6e7781">Most recent commits first</text>
+<text x="44" y="738" font-size="11.5" fill="#6e7781">Most recent commits first, 6 of 11 shown</text>
 <text x="44" y="768" font-size="11" fill="#6e7781">Repository</text>
 <text x="156" y="768" font-size="11" fill="#6e7781">Status</text>
 <text x="230" y="768" font-size="11" fill="#6e7781">Language</text>
@@ -290,66 +290,7 @@
 <text x="456" y="952" font-size="12" fill="#59636e" text-anchor="end">0</text>
 <text x="490" y="952" font-size="12" fill="#59636e" text-anchor="end">44</text>
 <text x="564" y="952" font-size="12" fill="#59636e" text-anchor="end">17 Aug</text>
-<line x1="44" y1="963.5" x2="564" y2="963.5" stroke="#e6eaef"/>
-<rect x="44" y="975.5" width="9" height="7" rx="1.5" fill="#6e7781"/>
-<path d="M 46.0 975.5 v -2 a 2.5 2.5 0 0 1 5 0 v 2" fill="none" stroke="#6e7781" stroke-width="1.4"/>
-<text x="58" y="982" font-size="12" fill="#6e7781">vstg-website</text>
-<rect x="156" y="968" width="56" height="20" rx="2" fill="#59636e" fill-opacity="0.07" stroke="#59636e" stroke-opacity="0.18"/>
-<text x="184" y="982" font-size="11" fill="#59636e" font-weight="500" text-anchor="middle">Stable</text>
-<circle cx="234" cy="978" r="4" fill="#bf8700"/>
-<text x="244" y="982" font-size="12" fill="#59636e">JavaScript</text>
-<text x="346" y="982" font-size="12" fill="#1f2328" font-weight="500" text-anchor="end">10</text>
-<text x="408" y="982" font-size="12" fill="#1a7f37" text-anchor="end">+9.8k</text>
-<text x="456" y="982" font-size="12" fill="#59636e" text-anchor="end">0</text>
-<text x="490" y="982" font-size="12" fill="#59636e" text-anchor="end">0</text>
-<text x="564" y="982" font-size="12" fill="#59636e" text-anchor="end">29 Jul</text>
-<line x1="44" y1="993.5" x2="564" y2="993.5" stroke="#e6eaef"/>
-<text x="44" y="1012" font-size="12" fill="#1f2328" font-weight="500">VSTG</text>
-<rect x="156" y="998" width="56" height="20" rx="2" fill="#59636e" fill-opacity="0.07" stroke="#59636e" stroke-opacity="0.18"/>
-<text x="184" y="1012" font-size="11" fill="#59636e" font-weight="500" text-anchor="middle">Stable</text>
-<circle cx="234" cy="1008" r="4" fill="#9a6700"/>
-<text x="244" y="1012" font-size="12" fill="#59636e">Python</text>
-<text x="346" y="1012" font-size="12" fill="#1f2328" font-weight="500" text-anchor="end">20</text>
-<text x="408" y="1012" font-size="12" fill="#1a7f37" text-anchor="end">+3.7k</text>
-<text x="456" y="1012" font-size="12" fill="#59636e" text-anchor="end">0</text>
-<text x="490" y="1012" font-size="12" fill="#59636e" text-anchor="end">7</text>
-<text x="564" y="1012" font-size="12" fill="#59636e" text-anchor="end">27 Jul</text>
-<line x1="44" y1="1023.5" x2="564" y2="1023.5" stroke="#e6eaef"/>
-<text x="44" y="1042" font-size="12" fill="#1f2328" font-weight="500">humantime</text>
-<rect x="156" y="1028" width="56" height="20" rx="2" fill="#59636e" fill-opacity="0.07" stroke="#59636e" stroke-opacity="0.18"/>
-<text x="184" y="1042" font-size="11" fill="#59636e" font-weight="500" text-anchor="middle">Stable</text>
-<circle cx="234" cy="1038" r="4" fill="#9a6700"/>
-<text x="244" y="1042" font-size="12" fill="#59636e">Python</text>
-<text x="346" y="1042" font-size="12" fill="#1f2328" font-weight="500" text-anchor="end">8</text>
-<text x="408" y="1042" font-size="12" fill="#1a7f37" text-anchor="end">+1.2k</text>
-<text x="456" y="1042" font-size="12" fill="#59636e" text-anchor="end">0</text>
-<text x="490" y="1042" font-size="12" fill="#59636e" text-anchor="end">0</text>
-<text x="564" y="1042" font-size="12" fill="#59636e" text-anchor="end">1 Jul</text>
-<line x1="44" y1="1053.5" x2="564" y2="1053.5" stroke="#e6eaef"/>
-<text x="44" y="1072" font-size="12" fill="#1f2328" font-weight="500">pendulumium</text>
-<rect x="156" y="1058" width="56" height="20" rx="2" fill="#59636e" fill-opacity="0.07" stroke="#59636e" stroke-opacity="0.18"/>
-<text x="184" y="1072" font-size="11" fill="#59636e" font-weight="500" text-anchor="middle">Stable</text>
-<circle cx="234" cy="1068" r="4" fill="#9a6700"/>
-<text x="244" y="1072" font-size="12" fill="#59636e">Python</text>
-<text x="346" y="1072" font-size="12" fill="#1f2328" font-weight="500" text-anchor="end">47</text>
-<text x="408" y="1072" font-size="12" fill="#1a7f37" text-anchor="end">+4.6k</text>
-<text x="456" y="1072" font-size="12" fill="#59636e" text-anchor="end">0</text>
-<text x="490" y="1072" font-size="12" fill="#59636e" text-anchor="end">14</text>
-<text x="564" y="1072" font-size="12" fill="#59636e" text-anchor="end">3 Jun</text>
-<line x1="44" y1="1083.5" x2="564" y2="1083.5" stroke="#e6eaef"/>
-<rect x="44" y="1095.5" width="9" height="7" rx="1.5" fill="#6e7781"/>
-<path d="M 46.0 1095.5 v -2 a 2.5 2.5 0 0 1 5 0 v 2" fill="none" stroke="#6e7781" stroke-width="1.4"/>
-<text x="58" y="1102" font-size="12" fill="#6e7781">vszlx.com</text>
-<rect x="156" y="1088" width="56" height="20" rx="2" fill="#59636e" fill-opacity="0.07" stroke="#59636e" stroke-opacity="0.18"/>
-<text x="184" y="1102" font-size="11" fill="#59636e" font-weight="500" text-anchor="middle">Stable</text>
-<circle cx="234" cy="1098" r="4" fill="#a0114a"/>
-<text x="244" y="1102" font-size="12" fill="#59636e">HTML</text>
-<text x="346" y="1102" font-size="12" fill="#1f2328" font-weight="500" text-anchor="end">3</text>
-<text x="408" y="1102" font-size="12" fill="#1a7f37" text-anchor="end">+4.2k</text>
-<text x="456" y="1102" font-size="12" fill="#59636e" text-anchor="end">0</text>
-<text x="490" y="1102" font-size="12" fill="#59636e" text-anchor="end">0</text>
-<text x="564" y="1102" font-size="12" fill="#59636e" text-anchor="end">16 May</text>
-<rect x="600.5" y="688.5" width="271" height="433" rx="16" fill="#f6f8fa" stroke="#d1d9e0"/>
+<rect x="600.5" y="688.5" width="271" height="287" rx="16" fill="#f6f8fa" stroke="#d1d9e0"/>
 <text x="620" y="720" font-size="14" fill="#1f2328" font-weight="600">Activity Records</text>
 <text x="620" y="738" font-size="11.5" fill="#6e7781">Streaks and peak activity</text>
 <text x="620" y="774" font-size="11" fill="#6e7781">Current Streak</text>
