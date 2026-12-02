@@ -3,10 +3,10 @@
 <rect x="0" y="0" width="896" height="976" rx="0" fill="#ffffff"/>
 <rect x="24.5" y="24.5" width="847" height="75" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
 <text x="44" y="51" font-size="11.5" fill="#59636e">Total Commits</text>
-<text x="44" y="82" font-size="24" fill="#1f2328" font-weight="600" class="num">456</text>
+<text x="44" y="82" font-size="24" fill="#1f2328" font-weight="600" class="num">367</text>
 <line x1="193.5" y1="40" x2="193.5" y2="84" stroke="#d1d9e0"/>
 <text x="205.6" y="51" font-size="11.5" fill="#59636e">Lines Added</text>
-<text x="205.6" y="82" font-size="24" fill="#1f2328" font-weight="600" class="num">301k</text>
+<text x="205.6" y="82" font-size="24" fill="#1f2328" font-weight="600" class="num">252k</text>
 <line x1="355.5" y1="40" x2="355.5" y2="84" stroke="#d1d9e0"/>
 <text x="367.2" y="51" font-size="11.5" fill="#59636e">Lines Deleted</text>
 <text x="367.2" y="82" font-size="24" fill="#1f2328" font-weight="600" class="num">43k</text>
@@ -54,34 +54,34 @@
 <text x="476" y="161" font-size="11.5" fill="#6e7781">Classified by commit message prefix and keywords</text>
 <rect x="476" y="183" width="10" height="10" rx="2" fill="#1a7f37"/>
 <text x="494" y="192" font-size="12" fill="#1f2328" font-weight="500">Feature</text>
-<text x="606" y="192" font-size="12" fill="#1f2328" font-weight="600" text-anchor="end">289</text>
-<text x="644" y="192" font-size="12" fill="#6e7781" text-anchor="end">63%</text>
+<text x="606" y="192" font-size="12" fill="#1f2328" font-weight="600" text-anchor="end">256</text>
+<text x="644" y="192" font-size="12" fill="#6e7781" text-anchor="end">70%</text>
 <rect x="494" y="197" width="150" height="2.5" rx="1.25" fill="#1a7f37"/>
-<rect x="476" y="206" width="10" height="10" rx="2" fill="#0969da"/>
-<text x="494" y="215" font-size="12" fill="#1f2328" font-weight="500">Fix</text>
-<text x="606" y="215" font-size="12" fill="#1f2328" font-weight="600" text-anchor="end">44</text>
+<rect x="476" y="206" width="10" height="10" rx="2" fill="#8c959f"/>
+<text x="494" y="215" font-size="12" fill="#1f2328" font-weight="500">Maintenance</text>
+<text x="606" y="215" font-size="12" fill="#1f2328" font-weight="600" text-anchor="end">35</text>
 <text x="644" y="215" font-size="12" fill="#6e7781" text-anchor="end">10%</text>
-<rect x="494" y="220" width="22.84" height="2.5" rx="1.25" fill="#0969da"/>
-<rect x="476" y="229" width="10" height="10" rx="2" fill="#1b7c83"/>
-<text x="494" y="238" font-size="12" fill="#1f2328" font-weight="500">Documentation</text>
-<text x="606" y="238" font-size="12" fill="#1f2328" font-weight="600" text-anchor="end">42</text>
-<text x="644" y="238" font-size="12" fill="#6e7781" text-anchor="end">9%</text>
-<rect x="494" y="243" width="21.8" height="2.5" rx="1.25" fill="#1b7c83"/>
-<rect x="476" y="252" width="10" height="10" rx="2" fill="#8c959f"/>
-<text x="494" y="261" font-size="12" fill="#1f2328" font-weight="500">Maintenance</text>
-<text x="606" y="261" font-size="12" fill="#1f2328" font-weight="600" text-anchor="end">37</text>
-<text x="644" y="261" font-size="12" fill="#6e7781" text-anchor="end">8%</text>
-<rect x="494" y="266" width="19.2" height="2.5" rx="1.25" fill="#8c959f"/>
-<rect x="476" y="275" width="10" height="10" rx="2" fill="#8250df"/>
-<text x="494" y="284" font-size="12" fill="#1f2328" font-weight="500">Test</text>
-<text x="606" y="284" font-size="12" fill="#1f2328" font-weight="600" text-anchor="end">24</text>
+<rect x="494" y="220" width="20.51" height="2.5" rx="1.25" fill="#8c959f"/>
+<rect x="476" y="229" width="10" height="10" rx="2" fill="#0969da"/>
+<text x="494" y="238" font-size="12" fill="#1f2328" font-weight="500">Fix</text>
+<text x="606" y="238" font-size="12" fill="#1f2328" font-weight="600" text-anchor="end">29</text>
+<text x="644" y="238" font-size="12" fill="#6e7781" text-anchor="end">8%</text>
+<rect x="494" y="243" width="16.99" height="2.5" rx="1.25" fill="#0969da"/>
+<rect x="476" y="252" width="10" height="10" rx="2" fill="#1b7c83"/>
+<text x="494" y="261" font-size="12" fill="#1f2328" font-weight="500">Documentation</text>
+<text x="606" y="261" font-size="12" fill="#1f2328" font-weight="600" text-anchor="end">19</text>
+<text x="644" y="261" font-size="12" fill="#6e7781" text-anchor="end">5%</text>
+<rect x="494" y="266" width="11.13" height="2.5" rx="1.25" fill="#1b7c83"/>
+<rect x="476" y="275" width="10" height="10" rx="2" fill="#bc4c00"/>
+<text x="494" y="284" font-size="12" fill="#1f2328" font-weight="500">Refactor</text>
+<text x="606" y="284" font-size="12" fill="#1f2328" font-weight="600" text-anchor="end">18</text>
 <text x="644" y="284" font-size="12" fill="#6e7781" text-anchor="end">5%</text>
-<rect x="494" y="289" width="12.46" height="2.5" rx="1.25" fill="#8250df"/>
-<rect x="476" y="298" width="10" height="10" rx="2" fill="#bc4c00"/>
-<text x="494" y="307" font-size="12" fill="#1f2328" font-weight="500">Refactor</text>
-<text x="606" y="307" font-size="12" fill="#1f2328" font-weight="600" text-anchor="end">20</text>
-<text x="644" y="307" font-size="12" fill="#6e7781" text-anchor="end">4%</text>
-<rect x="494" y="312" width="10.38" height="2.5" rx="1.25" fill="#bc4c00"/>
+<rect x="494" y="289" width="10.55" height="2.5" rx="1.25" fill="#bc4c00"/>
+<rect x="476" y="298" width="10" height="10" rx="2" fill="#8250df"/>
+<text x="494" y="307" font-size="12" fill="#1f2328" font-weight="500">Test</text>
+<text x="606" y="307" font-size="12" fill="#1f2328" font-weight="600" text-anchor="end">10</text>
+<text x="644" y="307" font-size="12" fill="#6e7781" text-anchor="end">3%</text>
+<rect x="494" y="312" width="5.86" height="2.5" rx="1.25" fill="#8250df"/>
 <line x1="660.5" y1="178" x2="660.5" y2="314" stroke="#d1d9e0"/>
 <line x1="692" y1="292.5" x2="852" y2="292.5" stroke="#e6eaef"/>
 <text x="684" y="296" font-size="10.5" fill="#6e7781" text-anchor="end">0</text>
@@ -111,12 +111,7 @@
 <rect x="780.49" y="266.56" width="7.63" height="1" rx="0.5" fill="#bc4c00"/>
 <rect x="780.49" y="261.61" width="7.63" height="3.45" rx="1.5" fill="#1b7c83"/>
 <rect x="780.49" y="257.37" width="7.63" height="2.74" rx="1.37" fill="#8c959f"/>
-<rect x="792.8" y="268.68" width="7.63" height="23.32" rx="1.5" fill="#1a7f37"/>
-<rect x="792.8" y="258.08" width="7.63" height="9.1" rx="1.5" fill="#0969da"/>
-<rect x="792.8" y="256.67" width="7.63" height="1" rx="0.5" fill="#bc4c00"/>
-<rect x="792.8" y="246.77" width="7.63" height="8.39" rx="1.5" fill="#8250df"/>
-<rect x="792.8" y="230.52" width="7.63" height="14.75" rx="1.5" fill="#1b7c83"/>
-<rect x="792.8" y="229.11" width="7.63" height="1" rx="0.5" fill="#8c959f"/>
+<rect x="792.8" y="290" width="7.63" height="2" rx="1" fill="#e6eaef"/>
 <rect x="805.11" y="290.59" width="7.63" height="1.41" rx="0.71" fill="#1b7c83"/>
 <rect x="817.42" y="254.55" width="7.63" height="37.45" rx="1.5" fill="#1a7f37"/>
 <rect x="817.42" y="252.43" width="7.63" height="1" rx="0.5" fill="#0969da"/>
@@ -140,33 +135,33 @@
 <text x="845.85" y="312" font-size="10.5" fill="#6e7781" text-anchor="middle">Dec</text>
 <rect x="24.5" y="348.5" width="271" height="215" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
 <text x="44" y="376" font-size="14" fill="#1f2328" font-weight="600">Language Distribution</text>
-<text x="44" y="393" font-size="11.5" fill="#6e7781">Current code: 7.3 MB in 11 repositories</text>
-<path d="M 94.92 440.01 A 46 46 0 0 1 101.91 531.32" fill="none" stroke="#0969da" stroke-width="14"/>
-<path d="M 100.09 531.60 A 46 46 0 0 1 50.22 500.12" fill="none" stroke="#9a6700" stroke-width="14"/>
-<path d="M 49.69 498.36 A 46 46 0 0 1 55.90 460.23" fill="none" stroke="#f0781f" stroke-width="14"/>
-<path d="M 56.96 458.72 A 46 46 0 0 1 68.20 447.92" fill="none" stroke="#bc4c00" stroke-width="14"/>
-<path d="M 69.74 446.92 A 46 46 0 0 1 78.60 442.65" fill="none" stroke="#a0114a" stroke-width="14"/>
-<path d="M 80.34 442.07 A 46 46 0 0 1 93.08 440.01" fill="none" stroke="#8c959f" stroke-width="14"/>
+<text x="44" y="393" font-size="11.5" fill="#6e7781">Current code: 5.8 MB in 10 repositories</text>
+<path d="M 94.92 440.01 A 46 46 0 1 1 67.74 523.76" fill="none" stroke="#0969da" stroke-width="14"/>
+<path d="M 66.25 522.68 A 46 46 0 0 1 48.79 477.53" fill="none" stroke="#f0781f" stroke-width="14"/>
+<path d="M 49.16 475.73 A 46 46 0 0 1 57.86 457.54" fill="none" stroke="#bc4c00" stroke-width="14"/>
+<path d="M 59.03 456.12 A 46 46 0 0 1 66.81 448.90" fill="none" stroke="#9a6700" stroke-width="14"/>
+<path d="M 68.32 447.84 A 46 46 0 0 1 77.19 443.18" fill="none" stroke="#a0114a" stroke-width="14"/>
+<path d="M 78.91 442.55 A 46 46 0 0 1 93.08 440.01" fill="none" stroke="#8c959f" stroke-width="14"/>
 <text x="94" y="482" font-size="11" fill="#59636e" text-anchor="middle">TypeScript</text>
-<text x="94" y="501" font-size="18" fill="#1f2328" font-weight="600" text-anchor="middle" class="num">48%</text>
+<text x="94" y="501" font-size="18" fill="#1f2328" font-weight="600" text-anchor="middle" class="num">60%</text>
 <circle cx="164" cy="433.5" r="4" fill="#0969da"/>
 <text x="174" y="437.5" font-size="12" fill="#1f2328">TypeScript</text>
-<text x="276" y="437.5" font-size="12" fill="#59636e" text-anchor="end">48%</text>
-<circle cx="164" cy="454.5" r="4" fill="#9a6700"/>
-<text x="174" y="458.5" font-size="12" fill="#1f2328">Python</text>
-<text x="276" y="458.5" font-size="12" fill="#59636e" text-anchor="end">23%</text>
-<circle cx="164" cy="475.5" r="4" fill="#f0781f"/>
-<text x="174" y="479.5" font-size="12" fill="#1f2328">Svelte</text>
-<text x="276" y="479.5" font-size="12" fill="#59636e" text-anchor="end">14%</text>
-<circle cx="164" cy="496.5" r="4" fill="#bc4c00"/>
-<text x="174" y="500.5" font-size="12" fill="#1f2328">Rust</text>
-<text x="276" y="500.5" font-size="12" fill="#59636e" text-anchor="end">6%</text>
+<text x="276" y="437.5" font-size="12" fill="#59636e" text-anchor="end">60%</text>
+<circle cx="164" cy="454.5" r="4" fill="#f0781f"/>
+<text x="174" y="458.5" font-size="12" fill="#1f2328">Svelte</text>
+<text x="276" y="458.5" font-size="12" fill="#59636e" text-anchor="end">18%</text>
+<circle cx="164" cy="475.5" r="4" fill="#bc4c00"/>
+<text x="174" y="479.5" font-size="12" fill="#1f2328">Rust</text>
+<text x="276" y="479.5" font-size="12" fill="#59636e" text-anchor="end">8%</text>
+<circle cx="164" cy="496.5" r="4" fill="#9a6700"/>
+<text x="174" y="500.5" font-size="12" fill="#1f2328">Python</text>
+<text x="276" y="500.5" font-size="12" fill="#59636e" text-anchor="end">4%</text>
 <circle cx="164" cy="517.5" r="4" fill="#a0114a"/>
 <text x="174" y="521.5" font-size="12" fill="#1f2328">HTML</text>
 <text x="276" y="521.5" font-size="12" fill="#59636e" text-anchor="end">4%</text>
 <circle cx="164" cy="538.5" r="4" fill="#8c959f"/>
 <text x="174" y="542.5" font-size="12" fill="#1f2328">Other</text>
-<text x="276" y="542.5" font-size="12" fill="#59636e" text-anchor="end">5%</text>
+<text x="276" y="542.5" font-size="12" fill="#59636e" text-anchor="end">6%</text>
 <rect x="312.5" y="348.5" width="271" height="215" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
 <text x="332" y="376" font-size="14" fill="#1f2328" font-weight="600">Continuous Integration</text>
 <text x="332" y="393" font-size="11.5" fill="#6e7781">1,055 runs in 4 repositories</text>
@@ -244,21 +239,21 @@
 <rect x="839.14" y="461" width="12.86" height="9" rx="2" fill="#1a7f37" fill-opacity="0.58"/>
 <line x1="620" y1="482.5" x2="852" y2="482.5" stroke="#d1d9e0"/>
 <text x="620" y="502" font-size="11" fill="#6e7781">Busiest Day</text>
-<text x="782" y="502" font-size="11.5" fill="#1f2328" font-weight="600" text-anchor="end">41 commits</text>
-<text x="790" y="502" font-size="11" fill="#6e7781">6 Aug 2026</text>
+<text x="782" y="502" font-size="11.5" fill="#1f2328" font-weight="600" text-anchor="end">28 commits</text>
+<text x="790" y="502" font-size="11" fill="#6e7781">30 Nov 2026</text>
 <text x="620" y="519" font-size="11" fill="#6e7781">Busiest Month</text>
 <text x="782" y="519" font-size="11.5" fill="#1f2328" font-weight="600" text-anchor="end">140 commits</text>
 <text x="790" y="519" font-size="11" fill="#6e7781">Nov 2026</text>
 <text x="620" y="536" font-size="11" fill="#6e7781">Top Weekday</text>
 <text x="782" y="536" font-size="11.5" fill="#1f2328" font-weight="600" text-anchor="end">Wednesday</text>
-<text x="790" y="536" font-size="11" fill="#6e7781">25%</text>
+<text x="790" y="536" font-size="11" fill="#6e7781">24%</text>
 <text x="620" y="553" font-size="11" fill="#6e7781">Peak Hour</text>
 <text x="782" y="553" font-size="11.5" fill="#1f2328" font-weight="600" text-anchor="end">15:00</text>
 <text x="790" y="553" font-size="11" fill="#6e7781">UTC+3</text>
 <rect x="24.5" y="580.5" width="847" height="371" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
 <text x="44" y="608" font-size="14" fill="#1f2328" font-weight="600">Repositories</text>
-<text x="44" y="625" font-size="11.5" fill="#6e7781">Most recent commits first, 10 of 11 shown</text>
-<text x="852" y="608" font-size="11" fill="#6e7781" text-anchor="end">Updated 2 Dec 2026, 10:53 UTC+3</text>
+<text x="44" y="625" font-size="11.5" fill="#6e7781">Most recent commits first</text>
+<text x="852" y="608" font-size="11" fill="#6e7781" text-anchor="end">Updated 2 Dec 2026, 10:55 UTC+3</text>
 <circle cx="652.04" cy="604" r="3" fill="#1a7f37"/>
 <text x="44" y="652" font-size="11" fill="#6e7781">Repository</text>
 <text x="184" y="652" font-size="11" fill="#6e7781">Status</text>
@@ -353,76 +348,76 @@
 <line x1="44" y1="804.5" x2="852" y2="804.5" stroke="#e6eaef"/>
 <rect x="44" y="817.5" width="7" height="5" rx="1" fill="#6e7781"/>
 <path d="M 45.75 817.50 v -1.25 a 1.75 1.75 0 0 1 3.5 0 v 1.25" fill="none" stroke="#6e7781" stroke-width="1.2"/>
-<text x="55" y="822" font-size="12" fill="#6e7781">lumon</text>
+<text x="55" y="822" font-size="12" fill="#6e7781">vstg-website</text>
 <rect x="184" y="808" width="68" height="20" rx="2" fill="#59636e" fill-opacity="0.07" stroke="#59636e" stroke-opacity="0.18"/>
-<text x="218" y="822" font-size="11" fill="#59636e" font-weight="500" text-anchor="middle">Archived</text>
-<circle cx="276" cy="818" r="4" fill="#9a6700"/>
-<text x="286" y="822" font-size="12" fill="#59636e">Python</text>
-<text x="408" y="822" font-size="12" fill="#1f2328" font-weight="500" text-anchor="end">89</text>
+<text x="218" y="822" font-size="11" fill="#59636e" font-weight="500" text-anchor="middle">Stable</text>
+<circle cx="276" cy="818" r="4" fill="#bf8700"/>
+<text x="286" y="822" font-size="12" fill="#59636e">JavaScript</text>
+<text x="408" y="822" font-size="12" fill="#1f2328" font-weight="500" text-anchor="end">10</text>
 <text x="468" y="822" font-size="12" fill="#6e7781" text-anchor="end">0</text>
-<text x="534" y="822" font-size="12" fill="#1a7f37" text-anchor="end">+49k</text>
-<text x="598" y="822" font-size="12" fill="#d1242f" text-anchor="end">−639</text>
+<text x="534" y="822" font-size="12" fill="#1a7f37" text-anchor="end">+9.8k</text>
+<text x="598" y="822" font-size="12" fill="#d1242f" text-anchor="end">−1.2k</text>
 <text x="642" y="822" font-size="12" fill="#59636e" text-anchor="end">0</text>
-<text x="690" y="822" font-size="12" fill="#59636e" text-anchor="end">44</text>
+<text x="690" y="822" font-size="12" fill="#59636e" text-anchor="end">0</text>
 <text x="714" y="822" font-size="12" fill="#6e7781">-</text>
-<text x="852" y="822" font-size="12" fill="#59636e" text-anchor="end">17 Aug</text>
+<text x="852" y="822" font-size="12" fill="#59636e" text-anchor="end">29 Jul</text>
 <line x1="44" y1="832.5" x2="852" y2="832.5" stroke="#e6eaef"/>
-<rect x="44" y="845.5" width="7" height="5" rx="1" fill="#6e7781"/>
-<path d="M 45.75 845.50 v -1.25 a 1.75 1.75 0 0 1 3.5 0 v 1.25" fill="none" stroke="#6e7781" stroke-width="1.2"/>
-<text x="55" y="850" font-size="12" fill="#6e7781">vstg-website</text>
-<rect x="184" y="836" width="68" height="20" rx="2" fill="#59636e" fill-opacity="0.07" stroke="#59636e" stroke-opacity="0.18"/>
-<text x="218" y="850" font-size="11" fill="#59636e" font-weight="500" text-anchor="middle">Stable</text>
-<circle cx="276" cy="846" r="4" fill="#bf8700"/>
-<text x="286" y="850" font-size="12" fill="#59636e">JavaScript</text>
-<text x="408" y="850" font-size="12" fill="#1f2328" font-weight="500" text-anchor="end">10</text>
+<text x="44" y="850" font-size="12" fill="#1f2328" font-weight="500">VSTG</text>
+<rect x="184" y="836" width="68" height="20" rx="2" fill="#0969da" fill-opacity="0.12" stroke="#0969da" stroke-opacity="0.3"/>
+<text x="218" y="850" font-size="11" fill="#0969da" font-weight="500" text-anchor="middle">Production</text>
+<circle cx="276" cy="846" r="4" fill="#9a6700"/>
+<text x="286" y="850" font-size="12" fill="#59636e">Python</text>
+<text x="408" y="850" font-size="12" fill="#1f2328" font-weight="500" text-anchor="end">20</text>
 <text x="468" y="850" font-size="12" fill="#6e7781" text-anchor="end">0</text>
-<text x="534" y="850" font-size="12" fill="#1a7f37" text-anchor="end">+9.8k</text>
-<text x="598" y="850" font-size="12" fill="#d1242f" text-anchor="end">−1.2k</text>
+<text x="534" y="850" font-size="12" fill="#1a7f37" text-anchor="end">+3.7k</text>
+<text x="598" y="850" font-size="12" fill="#d1242f" text-anchor="end">−99</text>
 <text x="642" y="850" font-size="12" fill="#59636e" text-anchor="end">0</text>
-<text x="690" y="850" font-size="12" fill="#59636e" text-anchor="end">0</text>
-<text x="714" y="850" font-size="12" fill="#6e7781">-</text>
-<text x="852" y="850" font-size="12" fill="#59636e" text-anchor="end">29 Jul</text>
+<text x="690" y="850" font-size="12" fill="#59636e" text-anchor="end">7</text>
+<circle cx="718" cy="846" r="3.5" fill="#1a7f37"/>
+<text x="727" y="850" font-size="12" fill="#59636e">Passed</text>
+<text x="852" y="850" font-size="12" fill="#59636e" text-anchor="end">27 Jul</text>
 <line x1="44" y1="860.5" x2="852" y2="860.5" stroke="#e6eaef"/>
-<text x="44" y="878" font-size="12" fill="#1f2328" font-weight="500">VSTG</text>
-<rect x="184" y="864" width="68" height="20" rx="2" fill="#0969da" fill-opacity="0.12" stroke="#0969da" stroke-opacity="0.3"/>
-<text x="218" y="878" font-size="11" fill="#0969da" font-weight="500" text-anchor="middle">Production</text>
+<text x="44" y="878" font-size="12" fill="#1f2328" font-weight="500">humantime</text>
+<rect x="184" y="864" width="68" height="20" rx="2" fill="#59636e" fill-opacity="0.07" stroke="#59636e" stroke-opacity="0.18"/>
+<text x="218" y="878" font-size="11" fill="#59636e" font-weight="500" text-anchor="middle">Stable</text>
 <circle cx="276" cy="874" r="4" fill="#9a6700"/>
 <text x="286" y="878" font-size="12" fill="#59636e">Python</text>
-<text x="408" y="878" font-size="12" fill="#1f2328" font-weight="500" text-anchor="end">20</text>
+<text x="408" y="878" font-size="12" fill="#1f2328" font-weight="500" text-anchor="end">8</text>
 <text x="468" y="878" font-size="12" fill="#6e7781" text-anchor="end">0</text>
-<text x="534" y="878" font-size="12" fill="#1a7f37" text-anchor="end">+3.7k</text>
-<text x="598" y="878" font-size="12" fill="#d1242f" text-anchor="end">−99</text>
+<text x="534" y="878" font-size="12" fill="#1a7f37" text-anchor="end">+1.2k</text>
+<text x="598" y="878" font-size="12" fill="#d1242f" text-anchor="end">−235</text>
 <text x="642" y="878" font-size="12" fill="#59636e" text-anchor="end">0</text>
-<text x="690" y="878" font-size="12" fill="#59636e" text-anchor="end">7</text>
-<circle cx="718" cy="874" r="3.5" fill="#1a7f37"/>
-<text x="727" y="878" font-size="12" fill="#59636e">Passed</text>
-<text x="852" y="878" font-size="12" fill="#59636e" text-anchor="end">27 Jul</text>
+<text x="690" y="878" font-size="12" fill="#59636e" text-anchor="end">0</text>
+<text x="714" y="878" font-size="12" fill="#6e7781">-</text>
+<text x="852" y="878" font-size="12" fill="#59636e" text-anchor="end">1 Jul</text>
 <line x1="44" y1="888.5" x2="852" y2="888.5" stroke="#e6eaef"/>
-<text x="44" y="906" font-size="12" fill="#1f2328" font-weight="500">humantime</text>
-<rect x="184" y="892" width="68" height="20" rx="2" fill="#59636e" fill-opacity="0.07" stroke="#59636e" stroke-opacity="0.18"/>
-<text x="218" y="906" font-size="11" fill="#59636e" font-weight="500" text-anchor="middle">Stable</text>
+<text x="44" y="906" font-size="12" fill="#1f2328" font-weight="500">pendulumium</text>
+<rect x="184" y="892" width="68" height="20" rx="2" fill="#0969da" fill-opacity="0.12" stroke="#0969da" stroke-opacity="0.3"/>
+<text x="218" y="906" font-size="11" fill="#0969da" font-weight="500" text-anchor="middle">Production</text>
 <circle cx="276" cy="902" r="4" fill="#9a6700"/>
 <text x="286" y="906" font-size="12" fill="#59636e">Python</text>
-<text x="408" y="906" font-size="12" fill="#1f2328" font-weight="500" text-anchor="end">8</text>
+<text x="408" y="906" font-size="12" fill="#1f2328" font-weight="500" text-anchor="end">47</text>
 <text x="468" y="906" font-size="12" fill="#6e7781" text-anchor="end">0</text>
-<text x="534" y="906" font-size="12" fill="#1a7f37" text-anchor="end">+1.2k</text>
-<text x="598" y="906" font-size="12" fill="#d1242f" text-anchor="end">−235</text>
+<text x="534" y="906" font-size="12" fill="#1a7f37" text-anchor="end">+4.6k</text>
+<text x="598" y="906" font-size="12" fill="#d1242f" text-anchor="end">−447</text>
 <text x="642" y="906" font-size="12" fill="#59636e" text-anchor="end">0</text>
-<text x="690" y="906" font-size="12" fill="#59636e" text-anchor="end">0</text>
+<text x="690" y="906" font-size="12" fill="#59636e" text-anchor="end">14</text>
 <text x="714" y="906" font-size="12" fill="#6e7781">-</text>
-<text x="852" y="906" font-size="12" fill="#59636e" text-anchor="end">1 Jul</text>
+<text x="852" y="906" font-size="12" fill="#59636e" text-anchor="end">3 Jun</text>
 <line x1="44" y1="916.5" x2="852" y2="916.5" stroke="#e6eaef"/>
-<text x="44" y="934" font-size="12" fill="#1f2328" font-weight="500">pendulumium</text>
-<rect x="184" y="920" width="68" height="20" rx="2" fill="#0969da" fill-opacity="0.12" stroke="#0969da" stroke-opacity="0.3"/>
-<text x="218" y="934" font-size="11" fill="#0969da" font-weight="500" text-anchor="middle">Production</text>
-<circle cx="276" cy="930" r="4" fill="#9a6700"/>
-<text x="286" y="934" font-size="12" fill="#59636e">Python</text>
-<text x="408" y="934" font-size="12" fill="#1f2328" font-weight="500" text-anchor="end">47</text>
+<rect x="44" y="929.5" width="7" height="5" rx="1" fill="#6e7781"/>
+<path d="M 45.75 929.50 v -1.25 a 1.75 1.75 0 0 1 3.5 0 v 1.25" fill="none" stroke="#6e7781" stroke-width="1.2"/>
+<text x="55" y="934" font-size="12" fill="#6e7781">vszlx.com</text>
+<rect x="184" y="920" width="68" height="20" rx="2" fill="#d1242f" fill-opacity="0.12" stroke="#d1242f" stroke-opacity="0.3"/>
+<text x="218" y="934" font-size="11" fill="#d1242f" font-weight="500" text-anchor="middle">Deprecated</text>
+<circle cx="276" cy="930" r="4" fill="#a0114a"/>
+<text x="286" y="934" font-size="12" fill="#59636e">HTML</text>
+<text x="408" y="934" font-size="12" fill="#1f2328" font-weight="500" text-anchor="end">3</text>
 <text x="468" y="934" font-size="12" fill="#6e7781" text-anchor="end">0</text>
-<text x="534" y="934" font-size="12" fill="#1a7f37" text-anchor="end">+4.6k</text>
-<text x="598" y="934" font-size="12" fill="#d1242f" text-anchor="end">−447</text>
+<text x="534" y="934" font-size="12" fill="#1a7f37" text-anchor="end">+4.2k</text>
+<text x="598" y="934" font-size="12" fill="#d1242f" text-anchor="end">−0</text>
 <text x="642" y="934" font-size="12" fill="#59636e" text-anchor="end">0</text>
-<text x="690" y="934" font-size="12" fill="#59636e" text-anchor="end">14</text>
+<text x="690" y="934" font-size="12" fill="#59636e" text-anchor="end">0</text>
 <text x="714" y="934" font-size="12" fill="#6e7781">-</text>
-<text x="852" y="934" font-size="12" fill="#59636e" text-anchor="end">3 Jun</text>
+<text x="852" y="934" font-size="12" fill="#59636e" text-anchor="end">16 May</text>
 </svg>
