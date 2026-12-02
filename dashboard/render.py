@@ -41,7 +41,7 @@ THEMES = {
 }
 T, LANG, TYPE = THEMES['dark'], THEMES['dark']['lang'], THEMES['dark']['types']
 TYPE_LABEL = {'Docs': 'Documentation'}
-MAX_REPO_ROWS = 10
+MAX_REPO_ROWS = 15
 LANG_LABEL = {'Jupyter Notebook': 'Jupyter', 'Visual Basic .NET': 'VB.NET', 'Vim Script': 'Vim'}  # GitHub names too long to fit
 
 
@@ -319,7 +319,7 @@ def draw(m):
 
     # ---------------------------------------------------------------- continuous integration
     x, w = col(8), span(4)
-    s.card(x, y, w, h, 'Continuous Integration', 'Workflow runs in your repositories')
+    s.card(x, y, w, h, 'Continuous Integration', 'Workflow runs in {} repositor{}'.format(runs['repos'], 'y' if runs['repos'] == 1 else 'ies'))
     done_n = runs['success'] + runs['failure']
     rate = runs['success'] / done_n if done_n else 0
     cx, cy, r = x + P + 46, y + 114, 40
@@ -364,7 +364,8 @@ def draw(m):
     rows = sorted(m['repo_table'], key=lambda r_: r_['last'], reverse=True)[:MAX_REPO_ROWS]
     h = max(288, 96 + len(rows) * 30 + 8)
     x, w = col(0), span(8)
-    s.card(x, y, w, h, 'Repositories', 'Most recent commits first')
+    total = len(m['repo_table'])
+    s.card(x, y, w, h, 'Repositories', 'Most recent commits first' + ('' if total == len(rows) else ', {} of {} shown'.format(len(rows), total)))
     X = dict(name=x + P, status=x + 132, lang=x + 206, commits=x + 322, added=x + 384, prs=x + 432, tests=x + 466, last=x + w - P)
     hy = y + 80
     for k, lab, anc in (('name', 'Repository', None), ('status', 'Status', None), ('lang', 'Language', None),
@@ -390,7 +391,8 @@ def draw(m):
         s.tag(X['status'], ry - 14, status, tone)
         if r_['language']:
             s.el('circle', cx=X['lang'] + 4, cy=ry - 4, r=4, fill=color.get(r_['language'], LANG.get(r_['language'], LANG['Other'])))
-            s.tx(X['lang'] + 14, ry, fit(LANG_LABEL.get(r_['language'], r_['language']), 12, X['commits'] - X['lang'] - 50), 12, T['text2'])
+            s.tx(X['lang'] + 14, ry, fit(LANG_LABEL.get(r_['language'], r_['language']), 12, X['commits'] - X['lang'] - 14 - tw('000', 12) - 6),
+                 12, T['text2'])
         else:
             s.tx(X['lang'], ry, '-', 12, T['muted'])
         s.tx(X['commits'], ry, ch.fmt_int(r_['commits']), 12, T['text'], 500, 'end')

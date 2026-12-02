@@ -146,13 +146,16 @@ def build(data_dir, now=None):
     m['repo_table'], m['ci_runs'], m['prs'] = [], [], []
     durations = []
     concl = Counter()
+    ci_repos = 0
     for name in sorted({c['repo'] for c in commits}):
         cs = [c for c in commits if c['repo'] == name]
         meta = repos.get(name, {})
         r = dict(name=name, commits=len(cs), added=sum(c['add'] for c in cs), last=max(c['dt'] for c in cs),
                  private=bool(meta.get('private')), archived=bool(meta.get('archived')), language=meta.get('language'),
                  test_files=tests.get(name))
-        runs = [x for x in (_load(os.path.join(data_dir, 'runs_{}.json'.format(r['name'])), {}) or {}).get('workflow_runs', [])
+        read = _load(os.path.join(data_dir, 'runs_{}.json'.format(r['name'])))  # None when it could not be read
+        ci_repos += read is not None
+        runs = [x for x in (read or {}).get('workflow_runs', [])
                 if x.get('event') != 'dynamic' and not x.get('name', '').startswith(AUTOMATED_RUN)]  # repo-defined workflows only
         concl.update(x.get('conclusion') for x in runs)
         m['ci_runs'] += [(_time(x['created_at']), x.get('conclusion')) for x in runs]
@@ -166,6 +169,6 @@ def build(data_dir, now=None):
         r['merged_prs'] = None if issues is None else sum(1 for p in m['prs'] if p['repo'] == name and p['merged'])
         m['repo_table'].append(r)
     durations.sort()
-    m['runs'] = dict(success=concl['success'], failure=concl['failure'], skipped=concl['skipped'],
+    m['runs'] = dict(success=concl['success'], failure=concl['failure'], skipped=concl['skipped'], repos=ci_repos,
                      median=durations[len(durations) // 2] if durations else None)
     return m
