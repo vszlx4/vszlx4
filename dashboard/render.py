@@ -164,11 +164,6 @@ def duration(sec):
     return '{:.1f}d'.format(sec / 86400)
 
 
-def age(joined, now):
-    months = (now.year - joined.year) * 12 + now.month - joined.month - (1 if now.day < joined.day else 0)
-    return '{}y {}m'.format(months // 12, months % 12)
-
-
 def draw(m):
     H = 1000
     s = D(W, H, T)
@@ -177,32 +172,29 @@ def draw(m):
     tot, runs, mo, now = m['totals'], m['runs'], m['momentum'], m['now']
     done_runs = [(d, c) for d, c in m.get('ci_runs', []) if c in ('success', 'failure')]
 
-    # ---------------------------------------------------------------- lifetime totals + two 30-day cards
+    # ---------------------------------------------------------------- row 1: lifetime totals and the last 30 days, one strip
     y, h = M, 88
-    x, w = col(0), span(6)
+    x, w = col(0), span(12)
     s.el('rect', x=x + 0.5, y=y + 0.5, width=w - 1, height=h - 1, rx=R, fill=T['card'], stroke=T['line'])
-    figs = [('Total Commits', ch.fmt_int(tot['commits'])), ('Lines Added', ch.fmt_compact(tot['added'])),
-            ('Lines Deleted', ch.fmt_compact(tot['removed'])), ('Account Age', age(m['joined'], now) if m.get('joined') else '-')]
+    figs = [('Total Commits', ch.fmt_int(tot['commits']), None), ('Lines Added', ch.fmt_compact(tot['added']), None),
+            ('Lines Deleted', ch.fmt_compact(tot['removed']), None),
+            ('Commits, last 30 days', ch.fmt_int(mo['last']['commits']), change(mo['last']['commits'], mo['prev']['commits'])),
+            ('Active Days, last 30 days', ch.fmt_int(mo['last']['days']), change(mo['last']['days'], mo['prev']['days']))]
     cw = (w - 2 * P) / len(figs)
-    for i, (lab, val) in enumerate(figs):
+    for i, (lab, val, delta) in enumerate(figs):
         fx = x + P + i * cw
         if i:
             s.vline(fx - 12, y + 18, y + h - 18, T['line'])
         s.tx(fx, y + 30, lab, 12, T['text2'])
         s.tx(fx, y + 66, val, 24, T['text'], 600)
-    for i, (label, key) in enumerate((('Commits', 'commits'), ('Active Days', 'days'))):
-        x = col(6 + 3 * i)
-        s.el('rect', x=x + 0.5, y=y + 0.5, width=span(3) - 1, height=h - 1, rx=R, fill=T['card'], stroke=T['line'])
-        s.tx(x + P, y + 30, label, 12, T['text2'])
-        s.tx(x + span(3) - P, y + 30, 'Last 30 days', 11, T['muted'], anchor='end')
-        s.tx(x + P, y + 66, ch.fmt_int(mo['last'][key]), 28, T['text'], 600)
-        delta, tone = change(mo['last'][key], mo['prev'][key])
-        arrow = '↗ ' if tone == T['green'] else '↘ ' if tone == T['red'] else ''
-        s.pill(x + span(3) - P, y + 48, arrow + delta, tone, 'end')
+        if delta:  # change against the 30 days before, beside the figure
+            txt, tone = delta
+            arrow = '↗ ' if tone == T['green'] else '↘ ' if tone == T['red'] else ''
+            s.pill(fx + tw(val, 24) * 1.02 + 10, y + 48, arrow + txt, tone)
 
-    # ---------------------------------------------------------------- commit activity: last 30 days, daily
+    # ---------------------------------------------------------------- row 2 left: commit activity, last 30 days, daily
     y, h = 128, 248
-    x, w = col(0), span(8)
+    x, w = col(0), span(6)
     days = m['days_last']
     vals = [v for _, v in days]
     prev = [v for _, v in m['days_prev']]  # the 30 days before, day i drawn under day i of the current window
@@ -223,7 +215,7 @@ def draw(m):
     s.el('path', d=monotone([(xs(i), sc(v)) for i, v in enumerate(prev)]), fill='none', stroke=T['mid'], stroke_width=1.5,
          stroke_dasharray='4 3', stroke_linejoin='round')
     s.el('path', d=line, fill='none', stroke=T['text'], stroke_width=2, stroke_linejoin='round', stroke_linecap='round')
-    for i in range(0, 30, 5):
+    for i in range(0, 28, 7):  # weekly labels, clear of "Today"
         s.tx(xs(i), gb + 22, day(days[i][0]), 10.5, T['muted'], anchor='middle')
     s.tx(gx1, gb + 22, 'Today', 10.5, T['muted'], anchor='end')
     if max(vals) > 0:
@@ -242,53 +234,24 @@ def draw(m):
     else:
         s.tx((gx0 + gx1) / 2, (gt + gb) / 2, 'No commits in the last 30 days', 12, T['muted'], anchor='middle')
 
-    # ---------------------------------------------------------------- language distribution (donut)
-    x, w = col(8), span(4)
-    langs = m['languages']
-    vals_l = [(l, langs['totals'][l] if l != 'Other' else sum(v for k, v in langs['totals'].items() if k not in langs['top']))
-              for l in langs['order']]
-    grand = sum(v for _, v in vals_l) or 1
-    spare = iter(T['spare'])
-    color = {l: LANG[l] if l in LANG else next(spare, LANG['Other']) for l, _ in vals_l}
-    s.card(x, y, w, h, 'Language Distribution', 'Current code: {} in {} repositor{}'.format(
-        ch.fmt_bytes(grand), langs['repos'], 'y' if langs['repos'] == 1 else 'ies'))
-    cx, cy, r = x + P + 52, y + 148, 50
-    a = -math.pi / 2
-    for l, v in vals_l:
-        sw = 2 * math.pi * v / grand
-        if sw > 0.04:
-            s.el('path', d=_arc(cx, cy, r, a + 0.02, a + sw - 0.02), fill='none', stroke=color[l], stroke_width=16)
-        a += sw
-    if vals_l:
-        top_l, top_v = vals_l[0]
-        s.tx(cx, cy - 4, fit(LANG_LABEL.get(top_l, top_l), 11.5, 2 * r - 24), 11.5, T['text2'], anchor='middle')
-        s.tx(cx, cy + 16, ch.fmt_pct(top_v / grand), 20, T['text'], 600, anchor='middle')
-    lx0, lx1 = x + P + 122, x + w - P
-    for i, (l, v) in enumerate(vals_l):
-        ry = y + 92 + i * 22
-        s.el('circle', cx=lx0 + 4, cy=ry - 4, r=4, fill=color[l])
-        s.tx(lx0 + 14, ry, fit(LANG_LABEL.get(l, l), 12, lx1 - lx0 - 14 - tw('00%', 12) - 4), 12, T['text'])
-        s.tx(lx1, ry, ch.fmt_pct(v / grand), 12, T['text2'], anchor='end')
-
-    # ---------------------------------------------------------------- commit categories: ranked list + monthly stacked columns
-    y, h = 392, 280
-    x, w = col(0), span(8)
+    # ---------------------------------------------------------------- row 2 right: commit categories, ranked list + monthly columns
+    x, w = col(6), span(6)
     types = m['types']
     total_t = sum(types.values()) or 1
     s.card(x, y, w, h, 'Commit Categories', 'Classified by commit message prefix and keywords')
-    lx0, lx1 = x + P, x + P + 196
+    lx0, lx1 = x + P, x + P + 168
     ranked = sorted((t_ for t_ in metrics.TYPES if types.get(t_)), key=lambda k: -types[k])
     top_n = max(types.values()) if types else 1
     for i, t_ in enumerate(ranked):
-        ry = y + 84 + i * 30
+        ry = y + 82 + i * 26
         s.rect(lx0, ry - 9, 10, 10, TYPE[t_], rx=3)
-        s.tx(lx0 + 18, ry, TYPE_LABEL.get(t_, t_), 12.5, T['text'], 500)
-        s.tx(lx1 - 44, ry, ch.fmt_int(types[t_]), 12.5, T['text'], 600, 'end')
+        s.tx(lx0 + 18, ry, TYPE_LABEL.get(t_, t_), 12, T['text'], 500)
+        s.tx(lx1 - 38, ry, ch.fmt_int(types[t_]), 12, T['text'], 600, 'end')
         s.tx(lx1, ry, ch.fmt_pct(types[t_] / total_t), 12, T['muted'], anchor='end')
         s.rect(lx0 + 18, ry + 7, (lx1 - lx0 - 18) * types[t_] / top_n, 3, TYPE[t_], rx=1.5)
-    s.vline(lx1 + 20, y + 72, y + h - 20, T['line'])
+    s.vline(lx1 + 16, y + 72, y + h - 20, T['line'])
     periods = m['periods']
-    gx0, gx1, gt, gb = lx1 + 64, x + w - P, y + 80, y + h - 44
+    gx0, gx1, gt, gb = lx1 + 48, x + w - P, y + 80, y + h - 44
     ticks = ch.nice_ticks(max([p['commits'] for p in periods] + [1]), 3)
     sc = ch.Linear(0, ticks[-1], gb, gt)
     for v in ticks:
@@ -318,8 +281,37 @@ def draw(m):
             s.tx(cxb, gb + 22, str(p['year']) if long_span else p['label'], 10.5, T['muted'], anchor='middle')
             last_x = cxb
 
-    # ---------------------------------------------------------------- continuous integration
-    x, w = col(8), span(4)
+    # ---------------------------------------------------------------- row 3 left: language distribution (donut)
+    y, h = 392, 280
+    x, w = col(0), span(4)
+    langs = m['languages']
+    vals_l = [(l, langs['totals'][l] if l != 'Other' else sum(v for k, v in langs['totals'].items() if k not in langs['top']))
+              for l in langs['order']]
+    grand = sum(v for _, v in vals_l) or 1
+    spare = iter(T['spare'])
+    color = {l: LANG[l] if l in LANG else next(spare, LANG['Other']) for l, _ in vals_l}
+    s.card(x, y, w, h, 'Language Distribution', 'Current code: {} in {} repositor{}'.format(
+        ch.fmt_bytes(grand), langs['repos'], 'y' if langs['repos'] == 1 else 'ies'))
+    cx, cy, r = x + P + 52, y + 162, 50
+    a = -math.pi / 2
+    for l, v in vals_l:
+        sw = 2 * math.pi * v / grand
+        if sw > 0.04:
+            s.el('path', d=_arc(cx, cy, r, a + 0.02, a + sw - 0.02), fill='none', stroke=color[l], stroke_width=16)
+        a += sw
+    if vals_l:
+        top_l, top_v = vals_l[0]
+        s.tx(cx, cy - 4, fit(LANG_LABEL.get(top_l, top_l), 11.5, 2 * r - 24), 11.5, T['text2'], anchor='middle')
+        s.tx(cx, cy + 16, ch.fmt_pct(top_v / grand), 20, T['text'], 600, anchor='middle')
+    lx0, lx1 = x + P + 122, x + w - P
+    for i, (l, v) in enumerate(vals_l):
+        ry = y + 106 + i * 22
+        s.el('circle', cx=lx0 + 4, cy=ry - 4, r=4, fill=color[l])
+        s.tx(lx0 + 14, ry, fit(LANG_LABEL.get(l, l), 12, lx1 - lx0 - 14 - tw('00%', 12) - 4), 12, T['text'])
+        s.tx(lx1, ry, ch.fmt_pct(v / grand), 12, T['text2'], anchor='end')
+
+    # ---------------------------------------------------------------- row 3 middle: continuous integration
+    x, w = col(4), span(4)
     s.card(x, y, w, h, 'Continuous Integration', 'Workflow runs in {} repositor{}'.format(runs['repos'], 'y' if runs['repos'] == 1 else 'ies'))
     done_n = runs['success'] + runs['failure']
     rate = runs['success'] / done_n if done_n else 0
@@ -359,47 +351,7 @@ def draw(m):
             s.el('circle', cx=dot_x, cy=ry - 4, r=3.5, fill=c)
         s.tx(val_x, ry, val, 12, T['text'], cls=cls)
 
-    # ---------------------------------------------------------------- repositories
-    y = 688
-    # the repositories committed to most recently, public and private; private ones carry a lock and a muted name
-    rows = sorted(m['repo_table'], key=lambda r_: r_['last'], reverse=True)[:MAX_REPO_ROWS]
-    h = max(288, 96 + len(rows) * 30 + 8)
-    x, w = col(0), span(8)
-    total = len(m['repo_table'])
-    s.card(x, y, w, h, 'Repositories', 'Most recent commits first' + ('' if total == len(rows) else ', {} of {} shown'.format(len(rows), total)))
-    X = dict(name=x + P, status=x + 132, lang=x + 206, commits=x + 322, added=x + 384, prs=x + 432, tests=x + 466, last=x + w - P)
-    hy = y + 80
-    for k, lab, anc in (('name', 'Repository', None), ('status', 'Status', None), ('lang', 'Language', None),
-                        ('commits', 'Commits', 'end'), ('added', 'Lines', 'end'), ('prs', 'PRs', 'end'), ('tests', 'Tests', 'end'),
-                        ('last', 'Last Commit', 'end')):
-        s.tx(X[k], hy, lab, 11, T['muted'], anchor=anc)
-    s.hline(x + P, x + w - P, hy + 10, T['line'])
-    for i, r_ in enumerate(rows):
-        ry = hy + 34 + i * 30
-        if i:
-            s.hline(x + P, x + w - P, ry - 19, T['grid'])
-        status = r_['status']
-        tone = T[STATUS_TONE[status]] if status in STATUS_TONE else None
-        name_x, name_w = X['name'], X['status'] - X['name'] - 10
-        if r_['private']:
-            _lock(s, name_x, ry, T['muted'])
-            name_x, name_w = name_x + 11, name_w - 11
-        s.tx(name_x, ry, fit(r_['name'], 12.5, name_w), 12, T['muted'] if r_['private'] else T['text'], None if r_['private'] else 500)
-        s.tag(X['status'], ry - 14, status, tone, width=68)
-        if r_['language']:
-            s.el('circle', cx=X['lang'] + 4, cy=ry - 4, r=4, fill=color.get(r_['language'], LANG.get(r_['language'], LANG['Other'])))
-            s.tx(X['lang'] + 14, ry, fit(LANG_LABEL.get(r_['language'], r_['language']), 12, X['commits'] - X['lang'] - 14 - tw('000', 12) - 6),
-                 12, T['text2'])
-        else:
-            s.tx(X['lang'], ry, '-', 12, T['muted'])
-        s.tx(X['commits'], ry, ch.fmt_int(r_['commits']), 12, T['text'], 500, 'end')
-        s.tx(X['added'], ry, '+' + ch.fmt_compact(r_['added']), 12, T['green'], anchor='end')
-        for key, v in (('prs', r_['merged_prs']), ('tests', r_['test_files'])):  # None: not readable, shown as "-"
-            s.tx(X[key], ry, '-' if v is None else ch.fmt_int(v), 12, T['muted'] if v is None else T['text2'], anchor='end')
-        last_d = r_['last'].astimezone(now.tzinfo)
-        s.tx(X['last'], ry, day(last_d) + ('' if last_d.year == now.year else ' ' + str(last_d.year)), 12, T['text2'], anchor='end')
-
-    # ---------------------------------------------------------------- activity records
+    # ---------------------------------------------------------------- row 3 right: activity records
     x, w = col(8), span(4)
     s.card(x, y, w, h, 'Activity Records', 'Streaks and peak activity')
     rec = m['records']
@@ -428,6 +380,56 @@ def draw(m):
         s.tx(tx_, ty, lab, 11, T['muted'])
         s.tx(tx_, ty + 20, val, 15, T['text'], 600)
         s.tx(tx_, ty + 36, sub, 10.5, T['muted'])
+
+    # ---------------------------------------------------------------- row 4: repositories, full width
+    y = 688
+    # the repositories committed to most recently, public and private; private ones carry a lock and a muted name
+    rows = sorted(m['repo_table'], key=lambda r_: r_['last'], reverse=True)[:MAX_REPO_ROWS]
+    h = max(160, 96 + len(rows) * 30 + 8)
+    x, w = col(0), span(12)
+    total = len(m['repo_table'])
+    s.card(x, y, w, h, 'Repositories', 'Most recent commits first' + ('' if total == len(rows) else ', {} of {} shown'.format(len(rows), total)))
+    X = dict(name=x + P, status=x + 166, lang=x + 244, commits=x + 384, d30=x + 444, added=x + 510, deleted=x + 574,
+             prs=x + 618, tests=x + 666, ci=x + 690, last=x + w - P)
+    hy = y + 80
+    for k, lab, anc in (('name', 'Repository', None), ('status', 'Status', None), ('lang', 'Language', None),
+                        ('commits', 'Commits', 'end'), ('d30', '30 Days', 'end'), ('added', 'Added', 'end'),
+                        ('deleted', 'Deleted', 'end'), ('prs', 'PRs', 'end'), ('tests', 'Tests', 'end'), ('ci', 'CI', None),
+                        ('last', 'Last Commit', 'end')):
+        s.tx(X[k], hy, lab, 11, T['muted'], anchor=anc)
+    s.hline(x + P, x + w - P, hy + 10, T['line'])
+    for i, r_ in enumerate(rows):
+        ry = hy + 34 + i * 30
+        if i:
+            s.hline(x + P, x + w - P, ry - 19, T['grid'])
+        status = r_['status']
+        tone = T[STATUS_TONE[status]] if status in STATUS_TONE else None
+        name_x, name_w = X['name'], X['status'] - X['name'] - 10
+        if r_['private']:
+            _lock(s, name_x, ry, T['muted'])
+            name_x, name_w = name_x + 11, name_w - 11
+        s.tx(name_x, ry, fit(r_['name'], 12.5, name_w), 12, T['muted'] if r_['private'] else T['text'], None if r_['private'] else 500)
+        s.tag(X['status'], ry - 14, status, tone, width=68)
+        if r_['language']:
+            s.el('circle', cx=X['lang'] + 4, cy=ry - 4, r=4, fill=color.get(r_['language'], LANG.get(r_['language'], LANG['Other'])))
+            s.tx(X['lang'] + 14, ry, fit(LANG_LABEL.get(r_['language'], r_['language']), 12, X['commits'] - X['lang'] - 14 - tw('000', 12) - 8),
+                 12, T['text2'])
+        else:
+            s.tx(X['lang'], ry, '-', 12, T['muted'])
+        s.tx(X['commits'], ry, ch.fmt_int(r_['commits']), 12, T['text'], 500, 'end')
+        s.tx(X['d30'], ry, ch.fmt_int(r_['commits_30d']), 12, T['text'] if r_['commits_30d'] else T['muted'], anchor='end')
+        s.tx(X['added'], ry, '+' + ch.fmt_compact(r_['added']), 12, T['green'], anchor='end')
+        s.tx(X['deleted'], ry, '−' + ch.fmt_compact(r_['deleted']), 12, T['red'], anchor='end')
+        for key, v in (('prs', r_['merged_prs']), ('tests', r_['test_files'])):  # None: not readable, shown as "-"
+            s.tx(X[key], ry, '-' if v is None else ch.fmt_int(v), 12, T['muted'] if v is None else T['text2'], anchor='end')
+        if r_['ci']:  # the repository's latest finished workflow run
+            ok = r_['ci'] == 'success'
+            s.el('circle', cx=X['ci'] + 4, cy=ry - 4, r=3.5, fill=T['green'] if ok else T['red'])
+            s.tx(X['ci'] + 13, ry, 'Passed' if ok else 'Failed', 12, T['text2'])
+        else:
+            s.tx(X['ci'], ry, '-', 12, T['muted'])
+        last_d = r_['last'].astimezone(now.tzinfo)
+        s.tx(X['last'], ry, day(last_d) + ('' if last_d.year == now.year else ' ' + str(last_d.year)), 12, T['text2'], anchor='end')
 
     final_h = y + h + M
     s.o[1] = s.o[1].replace('height="{}"'.format(H), 'height="{}"'.format(final_h))
