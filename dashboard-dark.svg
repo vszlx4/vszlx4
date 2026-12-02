@@ -202,7 +202,7 @@
 <text x="718" y="622" font-size="12" fill="#e6edf3">Dec 2025 - Dec 2026</text>
 <text x="620" y="646" font-size="12" fill="#7d8590">Updated</text>
 <circle cx="706" cy="642" r="3.5" fill="#3fb950"/>
-<text x="718" y="646" font-size="12" fill="#e6edf3" class="stamp">2 Dec 2026, 10:07</text>
+<text x="718" y="646" font-size="12" fill="#e6edf3" class="stamp">2 Dec 2026, 10:12</text>
 <rect x="24.5" y="688.5" width="559" height="287" rx="16" fill="#161b22" stroke="#30363d"/>
 <text x="44" y="720" font-size="14" fill="#e6edf3" font-weight="600">Repositories</text>
 <text x="44" y="738" font-size="11.5" fill="#7d8590">Most recent commits first, 6 of 11 shown</text>
@@ -218,8 +218,8 @@
 <rect x="44" y="797.5" width="7" height="5" rx="1" fill="#7d8590"/>
 <path d="M 45.75 797.50 v -1.25 a 1.75 1.75 0 0 1 3.5 0 v 1.25" fill="none" stroke="#7d8590" stroke-width="1.2"/>
 <text x="55" y="802" font-size="12" fill="#7d8590">atlas</text>
-<rect x="156" y="788" width="56" height="20" rx="2" fill="#3fb950" fill-opacity="0.12" stroke="#3fb950" stroke-opacity="0.3"/>
-<text x="184" y="802" font-size="11" fill="#3fb950" font-weight="500" text-anchor="middle">Active</text>
+<rect x="156" y="788" width="68" height="20" rx="2" fill="#3fb950" fill-opacity="0.12" stroke="#3fb950" stroke-opacity="0.3"/>
+<text x="190" y="802" font-size="11" fill="#3fb950" font-weight="500" text-anchor="middle">Active</text>
 <circle cx="234" cy="798" r="4" fill="#d9875a"/>
 <text x="244" y="802" font-size="12" fill="#9198a1">Rust</text>
 <text x="346" y="802" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">17</text>
@@ -231,8 +231,8 @@
 <rect x="44" y="827.5" width="7" height="5" rx="1" fill="#7d8590"/>
 <path d="M 45.75 827.50 v -1.25 a 1.75 1.75 0 0 1 3.5 0 v 1.25" fill="none" stroke="#7d8590" stroke-width="1.2"/>
 <text x="55" y="832" font-size="12" fill="#7d8590">koppi</text>
-<rect x="156" y="818" width="56" height="20" rx="2" fill="#3fb950" fill-opacity="0.12" stroke="#3fb950" stroke-opacity="0.3"/>
-<text x="184" y="832" font-size="11" fill="#3fb950" font-weight="500" text-anchor="middle">Active</text>
+<rect x="156" y="818" width="68" height="20" rx="2" fill="#3fb950" fill-opacity="0.12" stroke="#3fb950" stroke-opacity="0.3"/>
+<text x="190" y="832" font-size="11" fill="#3fb950" font-weight="500" text-anchor="middle">Active</text>
 <circle cx="234" cy="828" r="4" fill="#4a8fe0"/>
 <text x="244" y="832" font-size="12" fill="#9198a1">TypeScript</text>
 <text x="346" y="832" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">56</text>
@@ -242,8 +242,8 @@
 <text x="564" y="832" font-size="12" fill="#9198a1" text-anchor="end">1 Dec</text>
 <line x1="44" y1="843.5" x2="564" y2="843.5" stroke="#21262d"/>
 <text x="44" y="862" font-size="12" fill="#e6edf3" font-weight="500">sqwer</text>
-<rect x="156" y="848" width="56" height="20" rx="2" fill="#3fb950" fill-opacity="0.12" stroke="#3fb950" stroke-opacity="0.3"/>
-<text x="184" y="862" font-size="11" fill="#3fb950" font-weight="500" text-anchor="middle">Active</text>
+<rect x="156" y="848" width="68" height="20" rx="2" fill="#3fb950" fill-opacity="0.12" stroke="#3fb950" stroke-opacity="0.3"/>
+<text x="190" y="862" font-size="11" fill="#3fb950" font-weight="500" text-anchor="middle">Active</text>
 <circle cx="234" cy="858" r="4" fill="#4a8fe0"/>
 <text x="244" y="862" font-size="12" fill="#9198a1">TypeScript</text>
 <text x="346" y="862" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">167</text>
@@ -255,8 +255,8 @@
 <rect x="44" y="887.5" width="7" height="5" rx="1" fill="#7d8590"/>
 <path d="M 45.75 887.50 v -1.25 a 1.75 1.75 0 0 1 3.5 0 v 1.25" fill="none" stroke="#7d8590" stroke-width="1.2"/>
 <text x="55" y="892" font-size="12" fill="#7d8590">_mughram</text>
-<rect x="156" y="878" width="56" height="20" rx="2" fill="#9198a1" fill-opacity="0.07" stroke="#9198a1" stroke-opacity="0.18"/>
-<text x="184" y="892" font-size="11" fill="#9198a1" font-weight="500" text-anchor="middle">Stable</text>
+<rect x="156" y="878" width="68" height="20" rx="2" fill="#9198a1" fill-opacity="0.07" stroke="#9198a1" stroke-opacity="0.18"/>
+<text x="190" y="892" font-size="11" fill="#9198a1" font-weight="500" text-anchor="middle">On Hold</text>
 <circle cx="234" cy="888" r="4" fill="#cc2f5a"/>
 <text x="244" y="892" font-size="12" fill="#9198a1">HTML</text>
 <text x="346" y="892" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">29</text>
@@ -268,8 +268,8 @@
 <rect x="44" y="917.5" width="7" height="5" rx="1" fill="#7d8590"/>
 <path d="M 45.75 917.50 v -1.25 a 1.75 1.75 0 0 1 3.5 0 v 1.25" fill="none" stroke="#7d8590" stroke-width="1.2"/>
 <text x="55" y="922" font-size="12" fill="#7d8590">quoted</text>
-<rect x="156" y="908" width="56" height="20" rx="2" fill="#9198a1" fill-opacity="0.07" stroke="#9198a1" stroke-opacity="0.18"/>
-<text x="184" y="922" font-size="11" fill="#9198a1" font-weight="500" text-anchor="middle">Stable</text>
+<rect x="156" y="908" width="68" height="20" rx="2" fill="#d29922" fill-opacity="0.12" stroke="#d29922" stroke-opacity="0.3"/>
+<text x="190" y="922" font-size="11" fill="#d29922" font-weight="500" text-anchor="middle">Off Track</text>
 <circle cx="234" cy="918" r="4" fill="#4a8fe0"/>
 <text x="244" y="922" font-size="12" fill="#9198a1">TypeScript</text>
 <text x="346" y="922" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">10</text>
@@ -281,8 +281,8 @@
 <rect x="44" y="947.5" width="7" height="5" rx="1" fill="#7d8590"/>
 <path d="M 45.75 947.50 v -1.25 a 1.75 1.75 0 0 1 3.5 0 v 1.25" fill="none" stroke="#7d8590" stroke-width="1.2"/>
 <text x="55" y="952" font-size="12" fill="#7d8590">lumon</text>
-<rect x="156" y="938" width="56" height="20" rx="2" fill="#9198a1" fill-opacity="0.07" stroke="#9198a1" stroke-opacity="0.18"/>
-<text x="184" y="952" font-size="11" fill="#9198a1" font-weight="500" text-anchor="middle">Archived</text>
+<rect x="156" y="938" width="68" height="20" rx="2" fill="#9198a1" fill-opacity="0.07" stroke="#9198a1" stroke-opacity="0.18"/>
+<text x="190" y="952" font-size="11" fill="#9198a1" font-weight="500" text-anchor="middle">Archived</text>
 <circle cx="234" cy="948" r="4" fill="#f5d547"/>
 <text x="244" y="952" font-size="12" fill="#9198a1">Python</text>
 <text x="346" y="952" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">89</text>
