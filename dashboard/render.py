@@ -386,7 +386,7 @@ def draw(m):
         name_x, name_w = X['name'], X['status'] - X['name'] - 10
         if r_['private']:
             _lock(s, name_x, ry, T['muted'])
-            name_x, name_w = name_x + 14, name_w - 14
+            name_x, name_w = name_x + 11, name_w - 11
         s.tx(name_x, ry, fit(r_['name'], 12.5, name_w), 12, T['muted'] if r_['private'] else T['text'], None if r_['private'] else 500)
         s.tag(X['status'], ry - 14, status, tone)
         if r_['language']:
@@ -439,9 +439,10 @@ def draw(m):
 
 
 def _lock(s, x, y, color):
-    """Small padlock whose baseline sits on text baseline y, 9px wide, for private repositories."""
-    s.el('rect', x=x, y=y - 6.5, width=9, height=7, rx=1.5, fill=color)
-    s.el('path', d='M {:.1f} {:.1f} v -2 a 2.5 2.5 0 0 1 5 0 v 2'.format(x + 2, y - 6.5), fill='none', stroke=color, stroke_width=1.4)
+    """7x8px padlock for private repositories, centred on the lowercase letters of text whose baseline is y."""
+    s.el('rect', x=x, y=y - 4.5, width=7, height=5, rx=1, fill=color)
+    s.el('path', d='M {:.2f} {:.2f} v -1.25 a 1.75 1.75 0 0 1 3.5 0 v 1.25'.format(x + 1.75, y - 4.5), fill='none', stroke=color,
+         stroke_width=1.2)
 
 
 def _arc(cx, cy, r, a0, a1):
