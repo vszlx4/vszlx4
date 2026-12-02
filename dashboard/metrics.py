@@ -180,6 +180,10 @@ def build(data_dir, now=None):
         r['merged_prs'] = None if issues is None else sum(1 for p in m['prs'] if p['repo'] == name and p['merged'])
         m['repo_table'].append(r)
     durations.sort()
+    ci_by_day = defaultdict(Counter)  # finished runs per local day, for the 30-day strip
+    for t_, c in m['ci_runs']:
+        ci_by_day[t_.astimezone(now.tzinfo).date()][c] += 1
+    m['ci_days'] = [(d, ci_by_day[d]['success'], ci_by_day[d]['failure']) for d, _ in m['days_last']]
     m['runs'] = dict(success=concl['success'], failure=concl['failure'], skipped=concl['skipped'], repos=ci_repos,
                      median=durations[len(durations) // 2] if durations else None)
     return m
