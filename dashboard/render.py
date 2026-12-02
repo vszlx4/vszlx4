@@ -41,7 +41,7 @@ THEMES = {
 }
 T, LANG, TYPE = THEMES['dark'], THEMES['dark']['lang'], THEMES['dark']['types']
 TYPE_LABEL = {'Docs': 'Documentation'}
-MAX_REPO_ROWS = 15
+MAX_REPO_ROWS = 6  # the six repositories with the most recent commits
 LANG_LABEL = {'Jupyter Notebook': 'Jupyter', 'Visual Basic .NET': 'VB.NET', 'Vim Script': 'Vim'}  # GitHub names too long to fit
 
 
