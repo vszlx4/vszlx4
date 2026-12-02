@@ -395,9 +395,7 @@ def draw(m):
             s.tx(X['lang'], ry, '-', 12, T['muted'])
         s.tx(X['commits'], ry, ch.fmt_int(r_['commits']), 12, T['text'], 500, 'end')
         s.tx(X['added'], ry, '+' + ch.fmt_compact(r_['added']), 12, T['green'], anchor='end')
-        owned = r_['test_files'] is not None  # PRs and tests are read for your own repositories only
-        merged = sum(1 for p_ in m.get('prs', []) if p_['repo'] == r_['name'] and p_['merged']) if owned else None
-        for key, v in (('prs', merged), ('tests', r_['test_files'])):
+        for key, v in (('prs', r_['merged_prs']), ('tests', r_['test_files'])):  # None: not readable, shown as "-"
             s.tx(X[key], ry, '-' if v is None else ch.fmt_int(v), 12, T['muted'] if v is None else T['text2'], anchor='end')
         last_d = r_['last'].astimezone(now.tzinfo)
         s.tx(X['last'], ry, day(last_d) + ('' if last_d.year == now.year else ' ' + str(last_d.year)), 12, T['text2'], anchor='end')
