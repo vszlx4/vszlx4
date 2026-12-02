@@ -21,7 +21,7 @@ THEMES = {
     'dark': dict(  # GitHub dark: canvas #0d1117, overlays #161b22, borders #30363d
         bg='#0d1117', card='#161b22', line='#30363d', inset='#0d1117', grid='#21262d',
         text='#e6edf3', text2='#9198a1', muted='#7d8590', faint='#21262d', mid='#6e7681', dim='#3d444d',
-        green='#3fb950', red='#f85149', amber='#d29922',
+        green='#3fb950', red='#f85149', amber='#d29922', blue='#4493f8',
         lang={'Python': '#f5d547', 'Svelte': '#f0661f', 'TypeScript': '#4a8fe0', 'HTML': '#cc2f5a', 'CSS': '#c4a1ff',
               'JavaScript': '#e8c547', 'Go': '#3fc1d9', 'Rust': '#d9875a', 'Shell': '#89e051', 'Other': '#6e7681'},
         spare=['#2dba9f', '#e05dad', '#a3b8ff', '#b08d57', '#9fbf3b'],  # for languages without a colour above
@@ -31,7 +31,7 @@ THEMES = {
     'light': dict(  # GitHub light: canvas #ffffff, muted surfaces #f6f8fa, borders #d1d9e0
         bg='#ffffff', card='#f6f8fa', line='#d1d9e0', inset='#ffffff', grid='#e6eaef',
         text='#1f2328', text2='#59636e', muted='#6e7781', faint='#e6eaef', mid='#8c959f', dim='#c8d1da',
-        green='#1a7f37', red='#d1242f', amber='#9a6700',
+        green='#1a7f37', red='#d1242f', amber='#9a6700', blue='#0969da',
         lang={'Python': '#9a6700', 'Svelte': '#f0781f', 'TypeScript': '#0969da', 'HTML': '#a0114a', 'CSS': '#c49cf7',
               'JavaScript': '#bf8700', 'Go': '#1b7c83', 'Rust': '#bc4c00', 'Shell': '#4d8a1f', 'Other': '#8c959f'},
         spare=['#0e8a6f', '#bf3989', '#5a6fd6', '#8a6a3b', '#6b8a1f'],
@@ -41,6 +41,7 @@ THEMES = {
 }
 T, LANG, TYPE = THEMES['dark'], THEMES['dark']['lang'], THEMES['dark']['types']
 TYPE_LABEL = {'Docs': 'Documentation'}
+STATUS_TONE = {'Active': 'green', 'Production': 'blue', 'Off Track': 'amber', 'Deprecated': 'red'}  # others neutral
 MAX_REPO_ROWS = 6  # the six repositories with the most recent commits
 LANG_LABEL = {'Jupyter Notebook': 'Jupyter', 'Visual Basic .NET': 'VB.NET', 'Vim Script': 'Vim'}  # GitHub names too long to fit
 
@@ -377,18 +378,14 @@ def draw(m):
         ry = hy + 34 + i * 30
         if i:
             s.hline(x + P, x + w - P, ry - 19, T['grid'])
-        if r_['archived']:
-            status, tone = 'Archived', None
-        elif (now - r_['last']).days <= 30:
-            status, tone = 'Active', T['green']
-        else:
-            status, tone = 'Stable', None  # no changes in 30+ days
+        status = r_['status']
+        tone = T[STATUS_TONE[status]] if status in STATUS_TONE else None
         name_x, name_w = X['name'], X['status'] - X['name'] - 10
         if r_['private']:
             _lock(s, name_x, ry, T['muted'])
             name_x, name_w = name_x + 11, name_w - 11
         s.tx(name_x, ry, fit(r_['name'], 12.5, name_w), 12, T['muted'] if r_['private'] else T['text'], None if r_['private'] else 500)
-        s.tag(X['status'], ry - 14, status, tone)
+        s.tag(X['status'], ry - 14, status, tone, width=68)
         if r_['language']:
             s.el('circle', cx=X['lang'] + 4, cy=ry - 4, r=4, fill=color.get(r_['language'], LANG.get(r_['language'], LANG['Other'])))
             s.tx(X['lang'] + 14, ry, fit(LANG_LABEL.get(r_['language'], r_['language']), 12, X['commits'] - X['lang'] - 14 - tw('000', 12) - 6),
