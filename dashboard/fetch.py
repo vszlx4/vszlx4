@@ -127,10 +127,10 @@ def collect(token, login, out_dir, files_cache):
     user = gh.graphql('query($l: String!) { user(login: $l) { id createdAt } }', {'l': login})['user']
     user_id = user['id']
     _dump(os.path.join(out_dir, 'user.json'), {'login': login, 'created_at': user['createdAt']})
-    # The profile repository holds this dashboard, so nothing is read from it.
+    # Nothing is read from the profile repository (it holds this dashboard) or from archived repositories.
     profile = '{0}/{0}'.format(login).lower()
     repos = [r for r in gh.pages('/user/repos?affiliation=owner,collaborator,organization_member&per_page=100')
-             if not r.get('fork') and r['full_name'].lower() != profile]
+             if not r.get('fork') and not r.get('archived') and r['full_name'].lower() != profile]
     _dump(os.path.join(out_dir, 'repos.json'), repos)
     print('{} repositories'.format(len(repos)), flush=True)
 
