@@ -143,8 +143,6 @@ def build(data_dir, now=None):
         busiest_day=busiest_day, busiest_month=busiest_month,
         weekday=weekdays.most_common(1)[0] if weekdays else None, hour=hours.most_common(1)[0] if hours else None)
 
-    m['joined'] = _time(user['created_at']) if user.get('created_at') else None
-
     # ---- repositories with authored commits, public and private
     tests = _load(os.path.join(data_dir, 'tests.json'), {}) or {}
     labels = _load(STATUS_FILE, {}) or {}
@@ -158,7 +156,8 @@ def build(data_dir, now=None):
     for name in sorted({c['repo'] for c in commits}):
         cs = [c for c in commits if c['repo'] == name]
         meta = repos.get(name, {})
-        r = dict(name=name, commits=len(cs), added=sum(c['add'] for c in cs), last=max(c['dt'] for c in cs),
+        r = dict(name=name, commits=len(cs), commits_30d=sum(1 for c in cs if c['dt'].date() > today - timedelta(days=30)),
+                 added=sum(c['add'] for c in cs), deleted=sum(c['del'] for c in cs), last=max(c['dt'] for c in cs),
                  private=bool(meta.get('private')), archived=bool(meta.get('archived')), language=meta.get('language'),
                  test_files=tests.get(name))
         r['status'] = (labels.get(name) or ('Archived' if r['archived'] else
@@ -168,6 +167,8 @@ def build(data_dir, now=None):
         runs = [x for x in (read or {}).get('workflow_runs', [])
                 if x.get('event') != 'dynamic' and not x.get('name', '').startswith(AUTOMATED_RUN)]  # repo-defined workflows only
         concl.update(x.get('conclusion') for x in runs)
+        done = [x for x in runs if x.get('conclusion') in ('success', 'failure')]
+        r['ci'] = max(done, key=lambda x: x['created_at'])['conclusion'] if done else None  # latest finished run
         m['ci_runs'] += [(_time(x['created_at']), x.get('conclusion')) for x in runs]
         durations += [(_time(x['updated_at']) - _time(x['run_started_at'])).total_seconds()
                       for x in runs if x.get('run_started_at') and x.get('conclusion') in ('success', 'failure')]
@@ -179,6 +180,10 @@ def build(data_dir, now=None):
         r['merged_prs'] = None if issues is None else sum(1 for p in m['prs'] if p['repo'] == name and p['merged'])
         m['repo_table'].append(r)
     durations.sort()
+    ci_by_day = defaultdict(Counter)  # finished runs per local day, for the 30-day strip
+    for t_, c in m['ci_runs']:
+        ci_by_day[t_.astimezone(now.tzinfo).date()][c] += 1
+    m['ci_days'] = [(d, ci_by_day[d]['success'], ci_by_day[d]['failure']) for d, _ in m['days_last']]
     m['runs'] = dict(success=concl['success'], failure=concl['failure'], skipped=concl['skipped'], repos=ci_repos,
                      median=durations[len(durations) // 2] if durations else None)
     return m
