@@ -18,8 +18,8 @@ EXCLUDE = re.compile(r'(^|/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|poetr
                      r'|(^|/)meta/\d+_snapshot\.json$|\.min\.(js|css)$|\.map$|\.txt$', re.IGNORECASE)
 AUTOMATED_RUN = ('Graph Update', 'pip in', 'npm in', 'github_actions in', 'Dependabot')
 TYPES = ['Feature', 'Fix', 'Refactor', 'Test', 'Docs', 'Maintenance']
-# A repository's status is the label set for it in statuses.json; without one it is Archived (archived on GitHub),
-# Active (a commit in the last 30 days) or Idle.
+# A repository's status is the label set for it in statuses.json; without one it is Active (a commit in the last
+# 30 days) or Idle. Archived repositories are left out by fetch.py.
 STATUS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'statuses.json')
 LABELS = ('Production', 'Stable', 'On Hold', 'Off Track', 'Deprecated')
 _PREFIX = {'feat': 'Feature', 'feature': 'Feature', 'fix': 'Fix', 'bugfix': 'Fix', 'hotfix': 'Fix', 'refactor': 'Refactor',
@@ -158,10 +158,9 @@ def build(data_dir, now=None):
         meta = repos.get(name, {})
         r = dict(name=name, commits=len(cs), commits_30d=sum(1 for c in cs if c['dt'].date() > today - timedelta(days=30)),
                  added=sum(c['add'] for c in cs), deleted=sum(c['del'] for c in cs), last=max(c['dt'] for c in cs),
-                 private=bool(meta.get('private')), archived=bool(meta.get('archived')), language=meta.get('language'),
+                 private=bool(meta.get('private')), language=meta.get('language'),
                  test_files=tests.get(name))
-        r['status'] = (labels.get(name) or ('Archived' if r['archived'] else
-                       'Active' if (now - r['last']).days <= 30 else 'Idle'))
+        r['status'] = labels.get(name) or ('Active' if (now - r['last']).days <= 30 else 'Idle')
         read = _load(os.path.join(data_dir, 'runs_{}.json'.format(r['name'])))  # None when it could not be read
         ci_repos += read is not None
         runs = [x for x in (read or {}).get('workflow_runs', [])
