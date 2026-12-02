@@ -118,7 +118,10 @@ def collect(token, login, out_dir, files_cache):
     user = gh.graphql('query($l: String!) { user(login: $l) { id createdAt } }', {'l': login})['user']
     user_id = user['id']
     _dump(os.path.join(out_dir, 'user.json'), {'login': login, 'created_at': user['createdAt']})
-    repos = [r for r in gh.pages('/user/repos?affiliation=owner,collaborator,organization_member&per_page=100') if not r.get('fork')]
+    # The profile repository holds this dashboard, so nothing is read from it.
+    profile = '{0}/{0}'.format(login).lower()
+    repos = [r for r in gh.pages('/user/repos?affiliation=owner,collaborator,organization_member&per_page=100')
+             if not r.get('fork') and r['full_name'].lower() != profile]
     _dump(os.path.join(out_dir, 'repos.json'), repos)
     print('{} repositories'.format(len(repos)), flush=True)
 
@@ -169,15 +172,13 @@ def collect(token, login, out_dir, files_cache):
     _dump(os.path.join(out_dir, 'languages.json'),
           {r['name']: gh.rest('/repos/{}/languages'.format(r['full_name'])) or {} for r in repos if r['name'] in mine})
 
-    # Actions runs, issues/PRs and test files for owned public repositories with commits
+    # Actions runs, issues/PRs and test files for owned repositories with commits, public and private
     tests = {}
     for r in repos:
-        if r.get('private') or r['owner']['login'].lower() != login.lower() or r['name'] not in mine:
+        if r['owner']['login'].lower() != login.lower() or r['name'] not in mine:
             continue
         full, name = r['full_name'], r['name']
-        # The profile repository's own hourly dashboard job is not CI, so its runs are left out.
-        runs = [] if name.lower() == login.lower() else gh.pages(
-            '/repos/{}/actions/runs?per_page=100'.format(full), 'workflow_runs', MAX_RUN_PAGES)
+        runs = gh.pages('/repos/{}/actions/runs?per_page=100'.format(full), 'workflow_runs', MAX_RUN_PAGES)
         _dump(os.path.join(out_dir, 'runs_{}.json'.format(name)), {'workflow_runs': runs})
         _dump(os.path.join(out_dir, 'iss_{}.json'.format(name)), gh.pages('/repos/{}/issues?state=all&per_page=100'.format(full)))
         tree = gh.rest('/repos/{}/git/trees/{}?recursive=1'.format(full, urllib.parse.quote(r.get('default_branch') or 'main'))) or {}

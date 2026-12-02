@@ -41,6 +41,7 @@ THEMES = {
 }
 T, LANG, TYPE = THEMES['dark'], THEMES['dark']['lang'], THEMES['dark']['types']
 TYPE_LABEL = {'Docs': 'Documentation'}
+MAX_REPO_ROWS = 10
 LANG_LABEL = {'Jupyter Notebook': 'Jupyter', 'Visual Basic .NET': 'VB.NET', 'Vim Script': 'Vim'}  # GitHub names too long to fit
 
 
@@ -318,7 +319,7 @@ def draw(m):
 
     # ---------------------------------------------------------------- continuous integration
     x, w = col(8), span(4)
-    s.card(x, y, w, h, 'Continuous Integration', 'Workflow runs in public repositories')
+    s.card(x, y, w, h, 'Continuous Integration', 'Workflow runs in your repositories')
     done_n = runs['success'] + runs['failure']
     rate = runs['success'] / done_n if done_n else 0
     cx, cy, r = x + P + 46, y + 114, 40
@@ -359,12 +360,8 @@ def draw(m):
 
     # ---------------------------------------------------------------- repositories
     y = 688
-    # the six public repositories committed to most recently; the pooled private row takes its place by its latest commit
-    rows = sorted(m['repo_table'], key=lambda r_: r_['last'], reverse=True)[:6]
-    pv = m['repo_private']
-    if pv['count']:
-        rows.append(dict(pv, name='Private ({})'.format(pv['count']), language=None, private=True))
-        rows.sort(key=lambda r_: r_['last'], reverse=True)
+    # the repositories committed to most recently, public and private; private ones carry a lock and a muted name
+    rows = sorted(m['repo_table'], key=lambda r_: r_['last'], reverse=True)[:MAX_REPO_ROWS]
     h = max(288, 96 + len(rows) * 30 + 8)
     x, w = col(0), span(8)
     s.card(x, y, w, h, 'Repositories', 'Most recent commits first')
@@ -379,20 +376,28 @@ def draw(m):
         ry = hy + 34 + i * 30
         if i:
             s.hline(x + P, x + w - P, ry - 19, T['grid'])
-        idle = (now - r_['last']).days
-        status, tone = ('Active', T['green']) if idle <= 30 else ('Stable', None)  # Stable: no changes in 30+ days
-        name = r_['name'] if len(r_['name']) <= 15 else r_['name'][:14] + '…'
-        s.tx(X['name'], ry, name, 12, T['text2'] if r_.get('private') else T['text'], None if r_.get('private') else 500)
-        s.tag(X['status'], ry - 14, status, tone)
-        if r_.get('language'):
-            s.el('circle', cx=X['lang'] + 4, cy=ry - 4, r=4, fill=color.get(r_['language'], LANG.get(r_['language'], LANG['Other'])))
-            s.tx(X['lang'] + 14, ry, r_['language'], 12, T['text2'])
+        if r_['archived']:
+            status, tone = 'Archived', None
+        elif (now - r_['last']).days <= 30:
+            status, tone = 'Active', T['green']
         else:
-            s.tx(X['lang'], ry, 'Multiple', 12, T['muted'])
+            status, tone = 'Stable', None  # no changes in 30+ days
+        name_x, name_w = X['name'], X['status'] - X['name'] - 10
+        if r_['private']:
+            _lock(s, name_x, ry, T['muted'])
+            name_x, name_w = name_x + 14, name_w - 14
+        s.tx(name_x, ry, fit(r_['name'], 12.5, name_w), 12, T['muted'] if r_['private'] else T['text'], None if r_['private'] else 500)
+        s.tag(X['status'], ry - 14, status, tone)
+        if r_['language']:
+            s.el('circle', cx=X['lang'] + 4, cy=ry - 4, r=4, fill=color.get(r_['language'], LANG.get(r_['language'], LANG['Other'])))
+            s.tx(X['lang'] + 14, ry, fit(LANG_LABEL.get(r_['language'], r_['language']), 12, X['commits'] - X['lang'] - 50), 12, T['text2'])
+        else:
+            s.tx(X['lang'], ry, '-', 12, T['muted'])
         s.tx(X['commits'], ry, ch.fmt_int(r_['commits']), 12, T['text'], 500, 'end')
         s.tx(X['added'], ry, '+' + ch.fmt_compact(r_['added']), 12, T['green'], anchor='end')
-        merged = None if r_.get('private') else sum(1 for p_ in m.get('prs', []) if p_['repo'] == r_['name'] and p_['merged'])
-        for key, v in (('prs', merged), ('tests', None if r_.get('private') else r_.get('test_files'))):
+        owned = r_['test_files'] is not None  # PRs and tests are read for your own repositories only
+        merged = sum(1 for p_ in m.get('prs', []) if p_['repo'] == r_['name'] and p_['merged']) if owned else None
+        for key, v in (('prs', merged), ('tests', r_['test_files'])):
             s.tx(X[key], ry, '-' if v is None else ch.fmt_int(v), 12, T['muted'] if v is None else T['text2'], anchor='end')
         last_d = r_['last'].astimezone(now.tzinfo)
         s.tx(X['last'], ry, day(last_d) + ('' if last_d.year == now.year else ' ' + str(last_d.year)), 12, T['text2'], anchor='end')
@@ -431,6 +436,12 @@ def draw(m):
     s.o[1] = s.o[1].replace('height="{}"'.format(H), 'height="{}"'.format(final_h))
     s.h = final_h
     return s
+
+
+def _lock(s, x, y, color):
+    """Small padlock whose baseline sits on text baseline y, 9px wide, for private repositories."""
+    s.el('rect', x=x, y=y - 6.5, width=9, height=7, rx=1.5, fill=color)
+    s.el('path', d='M {:.1f} {:.1f} v -2 a 2.5 2.5 0 0 1 5 0 v 2'.format(x + 2, y - 6.5), fill='none', stroke=color, stroke_width=1.4)
 
 
 def _arc(cx, cy, r, a0, a1):
