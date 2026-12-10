@@ -3,7 +3,7 @@
 <rect x="0" y="0" width="896" height="976" rx="0" fill="#ffffff"/>
 <rect x="24.5" y="24.5" width="847" height="75" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
 <text x="44" y="51" font-size="11.5" fill="#59636e">Total Commits</text>
-<text x="44" y="82" font-size="24" fill="#1f2328" font-weight="600" class="num">505</text>
+<text x="44" y="82" font-size="24" fill="#1f2328" font-weight="600" class="num">506</text>
 <line x1="193.5" y1="40" x2="193.5" y2="84" stroke="#d1d9e0"/>
 <text x="205.6" y="51" font-size="11.5" fill="#59636e">Lines Added</text>
 <text x="205.6" y="82" font-size="24" fill="#1f2328" font-weight="600" class="num">490k</text>
@@ -12,14 +12,14 @@
 <text x="367.2" y="82" font-size="24" fill="#1f2328" font-weight="600" class="num">88k</text>
 <line x1="516.5" y1="40" x2="516.5" y2="84" stroke="#d1d9e0"/>
 <text x="528.8" y="51" font-size="11.5" fill="#59636e">Commits, Last 30 Days</text>
-<text x="528.8" y="82" font-size="24" fill="#1f2328" font-weight="600" class="num">250</text>
+<text x="528.8" y="82" font-size="24" fill="#1f2328" font-weight="600" class="num">251</text>
 <rect x="577.93" y="64" width="54.96" height="22" rx="11" fill="#1a7f37" fill-opacity="0.12" stroke="#1a7f37" stroke-opacity="0.25"/>
-<text x="605.41" y="79" font-size="11" fill="#1a7f37" font-weight="500" text-anchor="middle">↗ +95%</text>
+<text x="605.41" y="79" font-size="11" fill="#1a7f37" font-weight="500" text-anchor="middle">↗ +96%</text>
 <line x1="678.5" y1="40" x2="678.5" y2="84" stroke="#d1d9e0"/>
 <text x="690.4" y="51" font-size="11.5" fill="#59636e">Active Days, Last 30 Days</text>
-<text x="690.4" y="82" font-size="24" fill="#1f2328" font-weight="600" class="num">21</text>
+<text x="690.4" y="82" font-size="24" fill="#1f2328" font-weight="600" class="num">22</text>
 <rect x="725.82" y="64" width="54.96" height="22" rx="11" fill="#1a7f37" fill-opacity="0.12" stroke="#1a7f37" stroke-opacity="0.25"/>
-<text x="753.3" y="79" font-size="11" fill="#1a7f37" font-weight="500" text-anchor="middle">↗ +17%</text>
+<text x="753.3" y="79" font-size="11" fill="#1a7f37" font-weight="500" text-anchor="middle">↗ +22%</text>
 <rect x="24.5" y="116.5" width="415" height="215" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
 <text x="44" y="144" font-size="14" fill="#1f2328" font-weight="600">Commit Activity</text>
 <text x="44" y="161" font-size="11.5" fill="#6e7781">Daily commits over the last 30 days</text>
@@ -35,9 +35,9 @@
 <line x1="72" y1="186.5" x2="420" y2="186.5" stroke="#e6eaef" stroke-dasharray="2 4"/>
 <text x="62" y="190" font-size="10.5" fill="#6e7781" text-anchor="end">40</text>
 <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2328" stop-opacity="0.16"/><stop offset="1" stop-color="#1f2328" stop-opacity="0"/></linearGradient></defs>
-<path d="M 72.0 287.8 C 76.0 287.8 80.0 287.8 84.0 287.8 C 88.0 287.8 92.0 296.0 96.0 296.0 C 100.0 296.0 104.0 280.4 108.0 274.0 C 112.0 267.6 116.0 257.5 120.0 257.5 C 124.0 257.5 128.0 285.0 132.0 290.5 C 136.0 296.0 140.0 296.0 144.0 296.0 C 148.0 296.0 152.0 285.0 156.0 285.0 C 160.0 285.0 164.0 296.0 168.0 296.0 C 172.0 296.0 176.0 296.0 180.0 296.0 C 184.0 296.0 188.0 296.0 192.0 296.0 C 196.0 296.0 200.0 287.8 204.0 287.8 C 208.0 287.8 212.0 296.0 216.0 296.0 C 220.0 296.0 224.0 296.0 228.0 296.0 C 232.0 296.0 236.0 290.5 240.0 290.5 C 244.0 290.5 248.0 296.0 252.0 296.0 C 256.0 296.0 260.0 287.3 264.0 285.0 C 268.0 282.7 272.0 283.0 276.0 282.2 C 280.0 281.5 284.0 282.2 288.0 276.8 C 292.0 271.3 296.0 219.0 300.0 219.0 C 304.0 219.0 308.0 236.9 312.0 243.8 C 316.0 250.6 320.0 260.2 324.0 260.2 C 328.0 260.2 332.0 254.3 336.0 252.0 C 340.0 249.7 344.0 246.5 348.0 246.5 C 352.0 246.5 356.0 263.0 360.0 263.0 C 364.0 263.0 368.0 188.8 372.0 188.8 C 376.0 188.8 380.0 225.9 384.0 238.2 C 388.0 250.6 392.0 263.0 396.0 263.0 C 400.0 263.0 404.0 249.2 408.0 249.2 C 412.0 249.2 416.0 280.4 420.0 296.0 L 420.0 296.0 L 72.0 296.0 Z" fill="url(#area)"/>
+<path d="M 72.0 287.8 C 76.0 287.8 80.0 287.8 84.0 287.8 C 88.0 287.8 92.0 296.0 96.0 296.0 C 100.0 296.0 104.0 280.4 108.0 274.0 C 112.0 267.6 116.0 257.5 120.0 257.5 C 124.0 257.5 128.0 285.0 132.0 290.5 C 136.0 296.0 140.0 296.0 144.0 296.0 C 148.0 296.0 152.0 285.0 156.0 285.0 C 160.0 285.0 164.0 296.0 168.0 296.0 C 172.0 296.0 176.0 296.0 180.0 296.0 C 184.0 296.0 188.0 296.0 192.0 296.0 C 196.0 296.0 200.0 287.8 204.0 287.8 C 208.0 287.8 212.0 296.0 216.0 296.0 C 220.0 296.0 224.0 296.0 228.0 296.0 C 232.0 296.0 236.0 290.5 240.0 290.5 C 244.0 290.5 248.0 296.0 252.0 296.0 C 256.0 296.0 260.0 287.3 264.0 285.0 C 268.0 282.7 272.0 283.0 276.0 282.2 C 280.0 281.5 284.0 282.2 288.0 276.8 C 292.0 271.3 296.0 219.0 300.0 219.0 C 304.0 219.0 308.0 236.9 312.0 243.8 C 316.0 250.6 320.0 260.2 324.0 260.2 C 328.0 260.2 332.0 254.3 336.0 252.0 C 340.0 249.7 344.0 246.5 348.0 246.5 C 352.0 246.5 356.0 263.0 360.0 263.0 C 364.0 263.0 368.0 188.8 372.0 188.8 C 376.0 188.8 380.0 225.9 384.0 238.2 C 388.0 250.6 392.0 263.0 396.0 263.0 C 400.0 263.0 404.0 249.2 408.0 249.2 C 412.0 249.2 416.0 278.6 420.0 293.2 L 420.0 296.0 L 72.0 296.0 Z" fill="url(#area)"/>
 <path d="M 72.0 296.0 C 76.0 295.2 80.0 295.9 84.0 293.2 C 88.0 290.6 92.0 276.8 96.0 276.8 C 100.0 276.8 104.0 285.0 108.0 285.0 C 112.0 285.0 116.0 254.8 120.0 254.8 C 124.0 254.8 128.0 269.6 132.0 271.2 C 136.0 272.9 140.0 271.8 144.0 274.0 C 148.0 276.2 152.0 296.0 156.0 296.0 C 160.0 296.0 164.0 296.0 168.0 296.0 C 172.0 296.0 176.0 290.0 180.0 287.8 C 184.0 285.5 188.0 282.2 192.0 282.2 C 196.0 282.2 200.0 296.0 204.0 296.0 C 208.0 296.0 212.0 296.0 216.0 296.0 C 220.0 296.0 224.0 296.0 228.0 296.0 C 232.0 296.0 236.0 296.0 240.0 296.0 C 244.0 296.0 248.0 271.2 252.0 271.2 C 256.0 271.2 260.0 271.2 264.0 274.0 C 268.0 276.8 272.0 296.0 276.0 296.0 C 280.0 296.0 284.0 296.0 288.0 296.0 C 292.0 296.0 296.0 296.0 300.0 290.5 C 304.0 285.0 308.0 238.2 312.0 238.2 C 316.0 238.2 320.0 285.0 324.0 285.0 C 328.0 285.0 332.0 254.8 336.0 254.8 C 340.0 254.8 344.0 272.6 348.0 279.5 C 352.0 286.4 356.0 296.0 360.0 296.0 C 364.0 296.0 368.0 296.0 372.0 296.0 C 376.0 296.0 380.0 296.0 384.0 296.0 C 388.0 296.0 392.0 279.5 396.0 279.5 C 400.0 279.5 404.0 282.7 408.0 285.0 C 412.0 287.3 416.0 290.5 420.0 293.2" fill="none" stroke="#8c959f" stroke-width="1.5" stroke-dasharray="4 3" stroke-linejoin="round"/>
-<path d="M 72.0 287.8 C 76.0 287.8 80.0 287.8 84.0 287.8 C 88.0 287.8 92.0 296.0 96.0 296.0 C 100.0 296.0 104.0 280.4 108.0 274.0 C 112.0 267.6 116.0 257.5 120.0 257.5 C 124.0 257.5 128.0 285.0 132.0 290.5 C 136.0 296.0 140.0 296.0 144.0 296.0 C 148.0 296.0 152.0 285.0 156.0 285.0 C 160.0 285.0 164.0 296.0 168.0 296.0 C 172.0 296.0 176.0 296.0 180.0 296.0 C 184.0 296.0 188.0 296.0 192.0 296.0 C 196.0 296.0 200.0 287.8 204.0 287.8 C 208.0 287.8 212.0 296.0 216.0 296.0 C 220.0 296.0 224.0 296.0 228.0 296.0 C 232.0 296.0 236.0 290.5 240.0 290.5 C 244.0 290.5 248.0 296.0 252.0 296.0 C 256.0 296.0 260.0 287.3 264.0 285.0 C 268.0 282.7 272.0 283.0 276.0 282.2 C 280.0 281.5 284.0 282.2 288.0 276.8 C 292.0 271.3 296.0 219.0 300.0 219.0 C 304.0 219.0 308.0 236.9 312.0 243.8 C 316.0 250.6 320.0 260.2 324.0 260.2 C 328.0 260.2 332.0 254.3 336.0 252.0 C 340.0 249.7 344.0 246.5 348.0 246.5 C 352.0 246.5 356.0 263.0 360.0 263.0 C 364.0 263.0 368.0 188.8 372.0 188.8 C 376.0 188.8 380.0 225.9 384.0 238.2 C 388.0 250.6 392.0 263.0 396.0 263.0 C 400.0 263.0 404.0 249.2 408.0 249.2 C 412.0 249.2 416.0 280.4 420.0 296.0" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 72.0 287.8 C 76.0 287.8 80.0 287.8 84.0 287.8 C 88.0 287.8 92.0 296.0 96.0 296.0 C 100.0 296.0 104.0 280.4 108.0 274.0 C 112.0 267.6 116.0 257.5 120.0 257.5 C 124.0 257.5 128.0 285.0 132.0 290.5 C 136.0 296.0 140.0 296.0 144.0 296.0 C 148.0 296.0 152.0 285.0 156.0 285.0 C 160.0 285.0 164.0 296.0 168.0 296.0 C 172.0 296.0 176.0 296.0 180.0 296.0 C 184.0 296.0 188.0 296.0 192.0 296.0 C 196.0 296.0 200.0 287.8 204.0 287.8 C 208.0 287.8 212.0 296.0 216.0 296.0 C 220.0 296.0 224.0 296.0 228.0 296.0 C 232.0 296.0 236.0 290.5 240.0 290.5 C 244.0 290.5 248.0 296.0 252.0 296.0 C 256.0 296.0 260.0 287.3 264.0 285.0 C 268.0 282.7 272.0 283.0 276.0 282.2 C 280.0 281.5 284.0 282.2 288.0 276.8 C 292.0 271.3 296.0 219.0 300.0 219.0 C 304.0 219.0 308.0 236.9 312.0 243.8 C 316.0 250.6 320.0 260.2 324.0 260.2 C 328.0 260.2 332.0 254.3 336.0 252.0 C 340.0 249.7 344.0 246.5 348.0 246.5 C 352.0 246.5 356.0 263.0 360.0 263.0 C 364.0 263.0 368.0 188.8 372.0 188.8 C 376.0 188.8 380.0 225.9 384.0 238.2 C 388.0 250.6 392.0 263.0 396.0 263.0 C 400.0 263.0 404.0 249.2 408.0 249.2 C 412.0 249.2 416.0 278.6 420.0 293.2" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="72" y="316" font-size="10.5" fill="#6e7781" text-anchor="middle">11 Nov</text>
 <text x="156" y="316" font-size="10.5" fill="#6e7781" text-anchor="middle">18 Nov</text>
 <text x="240" y="316" font-size="10.5" fill="#6e7781" text-anchor="middle">25 Nov</text>
@@ -53,34 +53,34 @@
 <text x="476" y="161" font-size="11.5" fill="#6e7781">Classified by commit message prefix and keywords</text>
 <rect x="476" y="183" width="10" height="10" rx="2" fill="#1a7f37"/>
 <text x="494" y="192" font-size="12" fill="#1f2328" font-weight="500">Feature</text>
-<text x="606" y="192" font-size="12" fill="#1f2328" font-weight="600" text-anchor="end">362</text>
+<text x="606" y="192" font-size="12" fill="#1f2328" font-weight="600" text-anchor="end">363</text>
 <text x="644" y="192" font-size="12" fill="#6e7781" text-anchor="end">72%</text>
 <rect x="494" y="197" width="150" height="2.5" rx="1.25" fill="#1a7f37"/>
 <rect x="476" y="206" width="10" height="10" rx="2" fill="#0969da"/>
 <text x="494" y="215" font-size="12" fill="#1f2328" font-weight="500">Fix</text>
 <text x="606" y="215" font-size="12" fill="#1f2328" font-weight="600" text-anchor="end">44</text>
 <text x="644" y="215" font-size="12" fill="#6e7781" text-anchor="end">9%</text>
-<rect x="494" y="220" width="18.23" height="2.5" rx="1.25" fill="#0969da"/>
+<rect x="494" y="220" width="18.18" height="2.5" rx="1.25" fill="#0969da"/>
 <rect x="476" y="229" width="10" height="10" rx="2" fill="#8c959f"/>
 <text x="494" y="238" font-size="12" fill="#1f2328" font-weight="500">Maintenance</text>
 <text x="606" y="238" font-size="12" fill="#1f2328" font-weight="600" text-anchor="end">40</text>
 <text x="644" y="238" font-size="12" fill="#6e7781" text-anchor="end">8%</text>
-<rect x="494" y="243" width="16.57" height="2.5" rx="1.25" fill="#8c959f"/>
+<rect x="494" y="243" width="16.53" height="2.5" rx="1.25" fill="#8c959f"/>
 <rect x="476" y="252" width="10" height="10" rx="2" fill="#bc4c00"/>
 <text x="494" y="261" font-size="12" fill="#1f2328" font-weight="500">Refactor</text>
 <text x="606" y="261" font-size="12" fill="#1f2328" font-weight="600" text-anchor="end">21</text>
 <text x="644" y="261" font-size="12" fill="#6e7781" text-anchor="end">4%</text>
-<rect x="494" y="266" width="8.7" height="2.5" rx="1.25" fill="#bc4c00"/>
+<rect x="494" y="266" width="8.68" height="2.5" rx="1.25" fill="#bc4c00"/>
 <rect x="476" y="275" width="10" height="10" rx="2" fill="#1b7c83"/>
 <text x="494" y="284" font-size="12" fill="#1f2328" font-weight="500">Documentation</text>
 <text x="606" y="284" font-size="12" fill="#1f2328" font-weight="600" text-anchor="end">21</text>
 <text x="644" y="284" font-size="12" fill="#6e7781" text-anchor="end">4%</text>
-<rect x="494" y="289" width="8.7" height="2.5" rx="1.25" fill="#1b7c83"/>
+<rect x="494" y="289" width="8.68" height="2.5" rx="1.25" fill="#1b7c83"/>
 <rect x="476" y="298" width="10" height="10" rx="2" fill="#8250df"/>
 <text x="494" y="307" font-size="12" fill="#1f2328" font-weight="500">Test</text>
 <text x="606" y="307" font-size="12" fill="#1f2328" font-weight="600" text-anchor="end">17</text>
 <text x="644" y="307" font-size="12" fill="#6e7781" text-anchor="end">3%</text>
-<rect x="494" y="312" width="7.04" height="2.5" rx="1.25" fill="#8250df"/>
+<rect x="494" y="312" width="7.02" height="2.5" rx="1.25" fill="#8250df"/>
 <line x1="660.5" y1="178" x2="660.5" y2="314" stroke="#d1d9e0"/>
 <line x1="692" y1="292.5" x2="852" y2="292.5" stroke="#e6eaef"/>
 <text x="684" y="296" font-size="10.5" fill="#6e7781" text-anchor="end">0</text>
@@ -122,12 +122,12 @@
 <rect x="829.72" y="227.34" width="7.63" height="1.15" rx="0.58" fill="#8250df"/>
 <rect x="829.72" y="225.22" width="7.63" height="1" rx="0.5" fill="#1b7c83"/>
 <rect x="829.72" y="217.8" width="7.63" height="5.92" rx="1.5" fill="#8c959f"/>
-<rect x="842.03" y="223.1" width="7.63" height="68.9" rx="1.5" fill="#1a7f37"/>
-<rect x="842.03" y="213.56" width="7.63" height="8.04" rx="1.5" fill="#0969da"/>
-<rect x="842.03" y="211.97" width="7.63" height="1" rx="0.5" fill="#bc4c00"/>
-<rect x="842.03" y="208.26" width="7.63" height="2.21" rx="1.11" fill="#8250df"/>
-<rect x="842.03" y="207.2" width="7.63" height="1" rx="0.5" fill="#1b7c83"/>
-<rect x="842.03" y="203.49" width="7.63" height="2.21" rx="1.1" fill="#8c959f"/>
+<rect x="842.03" y="222.57" width="7.63" height="69.43" rx="1.5" fill="#1a7f37"/>
+<rect x="842.03" y="213.03" width="7.63" height="8.04" rx="1.5" fill="#0969da"/>
+<rect x="842.03" y="211.44" width="7.63" height="1" rx="0.5" fill="#bc4c00"/>
+<rect x="842.03" y="207.73" width="7.63" height="2.21" rx="1.11" fill="#8250df"/>
+<rect x="842.03" y="206.67" width="7.63" height="1" rx="0.5" fill="#1b7c83"/>
+<rect x="842.03" y="202.96" width="7.63" height="2.21" rx="1.11" fill="#8c959f"/>
 <text x="698.15" y="312" font-size="10.5" fill="#6e7781" text-anchor="middle">Dec</text>
 <text x="735.08" y="312" font-size="10.5" fill="#6e7781" text-anchor="middle">Mar</text>
 <text x="772" y="312" font-size="10.5" fill="#6e7781" text-anchor="middle">Jun</text>
@@ -217,11 +217,11 @@
 <text x="620" y="376" font-size="14" fill="#1f2328" font-weight="600">Activity Records</text>
 <text x="620" y="393" font-size="11.5" fill="#6e7781">Streaks and peak activity</text>
 <text x="620" y="416" font-size="11" fill="#6e7781">Current Streak</text>
-<text x="620" y="436" font-size="18" fill="#1f2328" font-weight="600" class="num">13 days</text>
+<text x="620" y="436" font-size="18" fill="#1f2328" font-weight="600" class="num">14 days</text>
 <text x="620" y="451" font-size="10.5" fill="#6e7781">Since 27 Nov</text>
 <text x="736" y="416" font-size="11" fill="#6e7781">Longest Streak</text>
-<text x="736" y="436" font-size="18" fill="#1f2328" font-weight="600" class="num">13 days</text>
-<text x="736" y="451" font-size="10.5" fill="#6e7781">27 Nov – 9 Dec</text>
+<text x="736" y="436" font-size="18" fill="#1f2328" font-weight="600" class="num">14 days</text>
+<text x="736" y="451" font-size="10.5" fill="#6e7781">27 Nov – 10 Dec</text>
 <rect x="620" y="461" width="12.86" height="9" rx="2" fill="#1a7f37" fill-opacity="0.42"/>
 <rect x="636.86" y="461" width="12.86" height="9" rx="2" fill="#1a7f37" fill-opacity="0.43"/>
 <rect x="653.71" y="461" width="12.86" height="9" rx="2" fill="#1a7f37" fill-opacity="0.47"/>
@@ -235,13 +235,13 @@
 <rect x="788.57" y="461" width="12.86" height="9" rx="2" fill="#1a7f37" fill-opacity="0.7"/>
 <rect x="805.43" y="461" width="12.86" height="9" rx="2" fill="#1a7f37" fill-opacity="0.55"/>
 <rect x="822.29" y="461" width="12.86" height="9" rx="2" fill="#1a7f37" fill-opacity="0.63"/>
-<rect x="839.14" y="461" width="12.86" height="9" rx="2" fill="#e6eaef"/>
+<rect x="839.14" y="461" width="12.86" height="9" rx="2" fill="#1a7f37" fill-opacity="0.37"/>
 <line x1="620" y1="482.5" x2="852" y2="482.5" stroke="#d1d9e0"/>
 <text x="620" y="502" font-size="11" fill="#6e7781">Busiest Day</text>
 <text x="782" y="502" font-size="11.5" fill="#1f2328" font-weight="600" text-anchor="end">39 commits</text>
 <text x="790" y="502" font-size="11" fill="#6e7781">6 Dec 2026</text>
 <text x="620" y="519" font-size="11" fill="#6e7781">Busiest Month</text>
-<text x="782" y="519" font-size="11.5" fill="#1f2328" font-weight="600" text-anchor="end">167 commits</text>
+<text x="782" y="519" font-size="11.5" fill="#1f2328" font-weight="600" text-anchor="end">168 commits</text>
 <text x="790" y="519" font-size="11" fill="#6e7781">Dec 2026</text>
 <text x="620" y="536" font-size="11" fill="#6e7781">Top Weekday</text>
 <text x="782" y="536" font-size="11.5" fill="#1f2328" font-weight="600" text-anchor="end">Wednesday</text>
@@ -252,7 +252,7 @@
 <rect x="24.5" y="580.5" width="847" height="371" rx="6" fill="#f6f8fa" stroke="#d1d9e0"/>
 <text x="44" y="608" font-size="14" fill="#1f2328" font-weight="600">Repositories</text>
 <text x="44" y="625" font-size="11.5" fill="#6e7781">Most recent commits first</text>
-<text x="852" y="608" font-size="11" fill="#6e7781" text-anchor="end"><tspan fill="#1a7f37" font-size="7.7" dy="-1">●</tspan><tspan dx="5" dy="1">Updated 10 Dec 2026, 11:08 UTC+3</tspan></text>
+<text x="852" y="608" font-size="11" fill="#6e7781" text-anchor="end"><tspan fill="#1a7f37" font-size="7.7" dy="-1">●</tspan><tspan dx="5" dy="1">Updated 10 Dec 2026, 12:08 UTC+3</tspan></text>
 <text x="44" y="652" font-size="11" fill="#6e7781">Repository</text>
 <text x="184" y="652" font-size="11" fill="#6e7781">Status</text>
 <text x="272" y="652" font-size="11" fill="#6e7781">Language</text>
@@ -272,14 +272,14 @@
 <text x="218" y="682" font-size="11" fill="#1a7f37" font-weight="500" text-anchor="middle">Active</text>
 <circle cx="276" cy="678" r="4" fill="#0969da"/>
 <text x="286" y="682" font-size="12" fill="#59636e">TypeScript</text>
-<text x="408" y="682" font-size="12" fill="#1f2328" font-weight="500" text-anchor="end">177</text>
-<text x="468" y="682" font-size="12" fill="#1f2328" text-anchor="end">177</text>
+<text x="408" y="682" font-size="12" fill="#1f2328" font-weight="500" text-anchor="end">178</text>
+<text x="468" y="682" font-size="12" fill="#1f2328" text-anchor="end">178</text>
 <text x="534" y="682" font-size="12" fill="#1a7f37" text-anchor="end">+300k</text>
 <text x="598" y="682" font-size="12" fill="#d1242f" text-anchor="end">−56k</text>
-<text x="642" y="682" font-size="12" fill="#59636e" text-anchor="end">98</text>
+<text x="642" y="682" font-size="12" fill="#59636e" text-anchor="end">99</text>
 <text x="690" y="682" font-size="12" fill="#59636e" text-anchor="end">82</text>
 <text x="714" y="682" font-size="12" fill="#6e7781">-</text>
-<text x="852" y="682" font-size="12" fill="#59636e" text-anchor="end">9 Dec</text>
+<text x="852" y="682" font-size="12" fill="#59636e" text-anchor="end">10 Dec</text>
 <line x1="44" y1="692.5" x2="852" y2="692.5" stroke="#e6eaef"/>
 <text x="44" y="710" font-size="12" fill="#1f2328" font-weight="500">pendulumium</text>
 <rect x="184" y="696" width="68" height="20" rx="2" fill="#0969da" fill-opacity="0.12" stroke="#0969da" stroke-opacity="0.3"/>
