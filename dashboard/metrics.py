@@ -60,10 +60,10 @@ def _time(s):
 
 
 def _lines(c):
+    """Lines added by a commit, leaving out lockfiles and generated files."""
     if not c['files'] and 'additions' in c:  # file list not fetched yet: totals only
-        return c['additions'], c['deletions']
-    files = [f for f in c['files'] if not EXCLUDE.search(f[0])]
-    return sum(f[1] for f in files), sum(f[2] for f in files)
+        return c['additions']
+    return sum(f[1] for f in c['files'] if not EXCLUDE.search(f[0]))
 
 
 def _months(first, last):
@@ -81,7 +81,7 @@ def build(data_dir, now=None):
     commits = _load(os.path.join(data_dir, 'commits.json'), [])
     for c in commits:
         c['dt'] = datetime.fromisoformat(c['date'])
-        c['add'], c['del'] = _lines(c)
+        c['add'] = _lines(c)
     commits.sort(key=lambda c: c['dt'])
     # "Today" and every date shown follow the usual offset of the commits, not whichever one happened to be last.
     offsets = Counter(c['dt'].utcoffset() for c in commits)
@@ -93,7 +93,7 @@ def build(data_dir, now=None):
     m['tz_label'] = 'UTC{}{}'.format('-' if mins < 0 else '+', abs(mins) // 60) + (':{:02d}'.format(abs(mins) % 60) if mins % 60 else '')
 
     # ---- totals
-    m['totals'] = dict(commits=len(commits), added=sum(c['add'] for c in commits), removed=sum(c['del'] for c in commits))
+    m['totals'] = dict(commits=len(commits), added=sum(c['add'] for c in commits))
 
     # ---- months: commits and commit types
     per = defaultdict(lambda: dict(commits=0, types=Counter()))
@@ -157,7 +157,7 @@ def build(data_dir, now=None):
         cs = [c for c in commits if c['repo'] == name]
         meta = repos.get(name, {})
         r = dict(name=name, commits=len(cs), commits_30d=sum(1 for c in cs if c['dt'].date() > today - timedelta(days=30)),
-                 added=sum(c['add'] for c in cs), deleted=sum(c['del'] for c in cs), last=max(c['dt'] for c in cs),
+                 added=sum(c['add'] for c in cs), first=min(c['dt'] for c in cs), last=max(c['dt'] for c in cs),
                  private=bool(meta.get('private')), language=meta.get('language'),
                  test_files=tests.get(name))
         r['status'] = labels.get(name) or ('Active' if (now - r['last']).days <= 30 else 'Idle')

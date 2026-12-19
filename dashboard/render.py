@@ -194,7 +194,7 @@ def draw(m):
     x, w = col(0), span(12)
     s.el('rect', x=x + 0.5, y=y + 0.5, width=w - 1, height=h - 1, rx=R, fill=T['card'], stroke=T['line'])
     figs = [('Total Commits', ch.fmt_int(tot['commits']), None), ('Lines Added', ch.fmt_compact(tot['added']), None),
-            ('Lines Deleted', ch.fmt_compact(tot['removed']), None),
+            ('Repositories', ch.fmt_int(len(m['repo_table'])), None),
             ('Commits, Last 30 Days', ch.fmt_int(mo['last']['commits']), change(mo['last']['commits'], mo['prev']['commits'])),
             ('Active Days, Last 30 Days', ch.fmt_int(mo['last']['days']), change(mo['last']['days'], mo['prev']['days']))]
     cw = (w - 2 * P) / len(figs)
@@ -428,11 +428,11 @@ def draw(m):
     upd = 'Updated {} {}'.format(stamp(now), m['tz_label'])
     s.dot_label(x + w - P, y + 28, upd, 11, T['muted'], T['green'])
     X = dict(name=x + P, status=x + 160, lang=x + 248,  # a 20px gap between the status tags and the language dots
-             commits=x + 384, d30=x + 444, added=x + 510, deleted=x + 574,
+             commits=x + 376, d30=x + 434, added=x + 496, started=x + 578,
              prs=x + 618, tests=x + 666, ci=x + 690, last=x + w - P)
     for k, lab, anc in (('name', 'Repository', None), ('status', 'Status', None), ('lang', 'Language', None),
-                        ('commits', 'Commits', 'end'), ('d30', '30 Days', 'end'), ('added', 'Added', 'end'),
-                        ('deleted', 'Deleted', 'end'), ('prs', 'PRs', 'end'), ('tests', 'Tests', 'end'), ('ci', 'CI', None),
+                        ('commits', 'Commits', 'end'), ('d30', '30 Days', 'end'), ('added', 'Lines', 'end'),
+                        ('started', 'Started', 'end'), ('prs', 'PRs', 'end'), ('tests', 'Tests', 'end'), ('ci', 'CI', None),
                         ('last', 'Last Commit', 'end')):
         s.tx(X[k], hy, lab, 11, T['muted'], anchor=anc)
     s.hline(x + P, x + w - P, hy + 9, T['line'])
@@ -457,7 +457,7 @@ def draw(m):
         s.tx(X['commits'], ry, ch.fmt_int(r_['commits']), 12, T['text'], 500, 'end')
         s.tx(X['d30'], ry, ch.fmt_int(r_['commits_30d']), 12, T['text'] if r_['commits_30d'] else T['muted'], anchor='end')
         s.tx(X['added'], ry, '+' + ch.fmt_compact(r_['added']), 12, T['green'], anchor='end')
-        s.tx(X['deleted'], ry, '−' + ch.fmt_compact(r_['deleted']), 12, T['red'], anchor='end')
+        s.tx(X['started'], ry, r_['first'].astimezone(now.tzinfo).strftime('%b %Y'), 12, T['text2'], anchor='end')  # first commit
         for key, v in (('prs', r_['merged_prs']), ('tests', r_['test_files'])):  # None: not readable, shown as "-"
             s.tx(X[key], ry, '-' if v is None else ch.fmt_int(v), 12, T['muted'] if v is None else T['text2'], anchor='end')
         if r_['ci']:  # the repository's latest finished workflow run
