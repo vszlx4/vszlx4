@@ -8,8 +8,8 @@
 <text x="205.6" y="51" font-size="11.5" fill="#9198a1">Lines Added</text>
 <text x="205.6" y="82" font-size="24" fill="#e6edf3" font-weight="600" class="num">728k</text>
 <line x1="355.5" y1="40" x2="355.5" y2="84" stroke="#30363d"/>
-<text x="367.2" y="51" font-size="11.5" fill="#9198a1">Lines Deleted</text>
-<text x="367.2" y="82" font-size="24" fill="#e6edf3" font-weight="600" class="num">113k</text>
+<text x="367.2" y="51" font-size="11.5" fill="#9198a1">Repositories</text>
+<text x="367.2" y="82" font-size="24" fill="#e6edf3" font-weight="600" class="num">12</text>
 <line x1="516.5" y1="40" x2="516.5" y2="84" stroke="#30363d"/>
 <text x="528.8" y="51" font-size="11.5" fill="#9198a1">Commits, Last 30 Days</text>
 <text x="528.8" y="82" font-size="24" fill="#e6edf3" font-weight="600" class="num">345</text>
@@ -251,14 +251,14 @@
 <rect x="24.5" y="580.5" width="847" height="371" rx="6" fill="#161b22" stroke="#30363d"/>
 <text x="44" y="608" font-size="14" fill="#e6edf3" font-weight="600">Repositories</text>
 <text x="44" y="625" font-size="11.5" fill="#7d8590">Most recent commits first, 10 of 12 shown</text>
-<text x="852" y="608" font-size="11" fill="#7d8590" text-anchor="end"><tspan fill="#3fb950" font-size="7.7" dy="-1">●</tspan><tspan dx="5" dy="1">Updated 19 Dec 2026, 05:08 UTC+3</tspan></text>
+<text x="852" y="608" font-size="11" fill="#7d8590" text-anchor="end"><tspan fill="#3fb950" font-size="7.7" dy="-1">●</tspan><tspan dx="5" dy="1">Updated 19 Dec 2026, 05:18 UTC+3</tspan></text>
 <text x="44" y="652" font-size="11" fill="#7d8590">Repository</text>
 <text x="184" y="652" font-size="11" fill="#7d8590">Status</text>
 <text x="272" y="652" font-size="11" fill="#7d8590">Language</text>
-<text x="408" y="652" font-size="11" fill="#7d8590" text-anchor="end">Commits</text>
-<text x="468" y="652" font-size="11" fill="#7d8590" text-anchor="end">30 Days</text>
-<text x="534" y="652" font-size="11" fill="#7d8590" text-anchor="end">Added</text>
-<text x="598" y="652" font-size="11" fill="#7d8590" text-anchor="end">Deleted</text>
+<text x="400" y="652" font-size="11" fill="#7d8590" text-anchor="end">Commits</text>
+<text x="458" y="652" font-size="11" fill="#7d8590" text-anchor="end">30 Days</text>
+<text x="520" y="652" font-size="11" fill="#7d8590" text-anchor="end">Lines</text>
+<text x="602" y="652" font-size="11" fill="#7d8590" text-anchor="end">Started</text>
 <text x="642" y="652" font-size="11" fill="#7d8590" text-anchor="end">PRs</text>
 <text x="690" y="652" font-size="11" fill="#7d8590" text-anchor="end">Tests</text>
 <text x="714" y="652" font-size="11" fill="#7d8590">CI</text>
@@ -271,10 +271,10 @@
 <text x="218" y="682" font-size="11" fill="#3fb950" font-weight="500" text-anchor="middle">Active</text>
 <circle cx="276" cy="678" r="4" fill="#4a8fe0"/>
 <text x="286" y="682" font-size="12" fill="#9198a1">TypeScript</text>
-<text x="408" y="682" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">36</text>
-<text x="468" y="682" font-size="12" fill="#e6edf3" text-anchor="end">36</text>
-<text x="534" y="682" font-size="12" fill="#3fb950" text-anchor="end">+20k</text>
-<text x="598" y="682" font-size="12" fill="#f85149" text-anchor="end">−8.6k</text>
+<text x="400" y="682" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">36</text>
+<text x="458" y="682" font-size="12" fill="#e6edf3" text-anchor="end">36</text>
+<text x="520" y="682" font-size="12" fill="#3fb950" text-anchor="end">+20k</text>
+<text x="602" y="682" font-size="12" fill="#9198a1" text-anchor="end">Dec 2026</text>
 <text x="642" y="682" font-size="12" fill="#9198a1" text-anchor="end">35</text>
 <text x="690" y="682" font-size="12" fill="#9198a1" text-anchor="end">10</text>
 <text x="714" y="682" font-size="12" fill="#7d8590">-</text>
@@ -287,10 +287,10 @@
 <text x="218" y="710" font-size="11" fill="#3fb950" font-weight="500" text-anchor="middle">Active</text>
 <circle cx="276" cy="706" r="4" fill="#2dba9f"/>
 <text x="286" y="710" font-size="12" fill="#9198a1">C#</text>
-<text x="408" y="710" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">43</text>
-<text x="468" y="710" font-size="12" fill="#e6edf3" text-anchor="end">43</text>
-<text x="534" y="710" font-size="12" fill="#3fb950" text-anchor="end">+58k</text>
-<text x="598" y="710" font-size="12" fill="#f85149" text-anchor="end">−8.9k</text>
+<text x="400" y="710" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">43</text>
+<text x="458" y="710" font-size="12" fill="#e6edf3" text-anchor="end">43</text>
+<text x="520" y="710" font-size="12" fill="#3fb950" text-anchor="end">+58k</text>
+<text x="602" y="710" font-size="12" fill="#9198a1" text-anchor="end">Dec 2026</text>
 <text x="642" y="710" font-size="12" fill="#9198a1" text-anchor="end">42</text>
 <text x="690" y="710" font-size="12" fill="#9198a1" text-anchor="end">40</text>
 <text x="714" y="710" font-size="12" fill="#7d8590">-</text>
@@ -303,10 +303,10 @@
 <text x="218" y="738" font-size="11" fill="#3fb950" font-weight="500" text-anchor="middle">Active</text>
 <circle cx="276" cy="734" r="4" fill="#4a8fe0"/>
 <text x="286" y="738" font-size="12" fill="#9198a1">TypeScript</text>
-<text x="408" y="738" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">227</text>
-<text x="468" y="738" font-size="12" fill="#e6edf3" text-anchor="end">227</text>
-<text x="534" y="738" font-size="12" fill="#3fb950" text-anchor="end">+460k</text>
-<text x="598" y="738" font-size="12" fill="#f85149" text-anchor="end">−64k</text>
+<text x="400" y="738" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">227</text>
+<text x="458" y="738" font-size="12" fill="#e6edf3" text-anchor="end">227</text>
+<text x="520" y="738" font-size="12" fill="#3fb950" text-anchor="end">+460k</text>
+<text x="602" y="738" font-size="12" fill="#9198a1" text-anchor="end">Nov 2026</text>
 <text x="642" y="738" font-size="12" fill="#9198a1" text-anchor="end">148</text>
 <text x="690" y="738" font-size="12" fill="#9198a1" text-anchor="end">144</text>
 <text x="714" y="738" font-size="12" fill="#7d8590">-</text>
@@ -317,10 +317,10 @@
 <text x="218" y="766" font-size="11" fill="#4493f8" font-weight="500" text-anchor="middle">Production</text>
 <circle cx="276" cy="762" r="4" fill="#f5d547"/>
 <text x="286" y="766" font-size="12" fill="#9198a1">Python</text>
-<text x="408" y="766" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">61</text>
-<text x="468" y="766" font-size="12" fill="#e6edf3" text-anchor="end">14</text>
-<text x="534" y="766" font-size="12" fill="#3fb950" text-anchor="end">+9k</text>
-<text x="598" y="766" font-size="12" fill="#f85149" text-anchor="end">−1.4k</text>
+<text x="400" y="766" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">61</text>
+<text x="458" y="766" font-size="12" fill="#e6edf3" text-anchor="end">14</text>
+<text x="520" y="766" font-size="12" fill="#3fb950" text-anchor="end">+9k</text>
+<text x="602" y="766" font-size="12" fill="#9198a1" text-anchor="end">May 2026</text>
 <text x="642" y="766" font-size="12" fill="#9198a1" text-anchor="end">15</text>
 <text x="690" y="766" font-size="12" fill="#9198a1" text-anchor="end">23</text>
 <circle cx="718" cy="762" r="3.5" fill="#f85149"/>
@@ -334,10 +334,10 @@
 <text x="218" y="794" font-size="11" fill="#3fb950" font-weight="500" text-anchor="middle">Active</text>
 <circle cx="276" cy="790" r="4" fill="#d9875a"/>
 <text x="286" y="794" font-size="12" fill="#9198a1">Rust</text>
-<text x="408" y="794" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">20</text>
-<text x="468" y="794" font-size="12" fill="#e6edf3" text-anchor="end">20</text>
-<text x="534" y="794" font-size="12" fill="#3fb950" text-anchor="end">+55k</text>
-<text x="598" y="794" font-size="12" fill="#f85149" text-anchor="end">−1.3k</text>
+<text x="400" y="794" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">20</text>
+<text x="458" y="794" font-size="12" fill="#e6edf3" text-anchor="end">20</text>
+<text x="520" y="794" font-size="12" fill="#3fb950" text-anchor="end">+55k</text>
+<text x="602" y="794" font-size="12" fill="#9198a1" text-anchor="end">Dec 2026</text>
 <text x="642" y="794" font-size="12" fill="#9198a1" text-anchor="end">27</text>
 <text x="690" y="794" font-size="12" fill="#9198a1" text-anchor="end">32</text>
 <text x="714" y="794" font-size="12" fill="#7d8590">-</text>
@@ -348,10 +348,10 @@
 <text x="218" y="822" font-size="11" fill="#3fb950" font-weight="500" text-anchor="middle">Active</text>
 <circle cx="276" cy="818" r="4" fill="#4a8fe0"/>
 <text x="286" y="822" font-size="12" fill="#9198a1">TypeScript</text>
-<text x="408" y="822" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">167</text>
-<text x="468" y="822" font-size="12" fill="#e6edf3" text-anchor="end">5</text>
-<text x="534" y="822" font-size="12" fill="#3fb950" text-anchor="end">+85k</text>
-<text x="598" y="822" font-size="12" fill="#f85149" text-anchor="end">−22k</text>
+<text x="400" y="822" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">167</text>
+<text x="458" y="822" font-size="12" fill="#e6edf3" text-anchor="end">5</text>
+<text x="520" y="822" font-size="12" fill="#3fb950" text-anchor="end">+85k</text>
+<text x="602" y="822" font-size="12" fill="#9198a1" text-anchor="end">Oct 2026</text>
 <text x="642" y="822" font-size="12" fill="#9198a1" text-anchor="end">134</text>
 <text x="690" y="822" font-size="12" fill="#9198a1" text-anchor="end">77</text>
 <circle cx="718" cy="818" r="3.5" fill="#3fb950"/>
@@ -365,10 +365,10 @@
 <text x="218" y="850" font-size="11" fill="#ab7df8" font-weight="500" text-anchor="middle">On Hold</text>
 <circle cx="276" cy="846" r="4" fill="#cc2f5a"/>
 <text x="286" y="850" font-size="12" fill="#9198a1">HTML</text>
-<text x="408" y="850" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">29</text>
-<text x="468" y="850" font-size="12" fill="#7d8590" text-anchor="end">0</text>
-<text x="534" y="850" font-size="12" fill="#3fb950" text-anchor="end">+14k</text>
-<text x="598" y="850" font-size="12" fill="#f85149" text-anchor="end">−5.1k</text>
+<text x="400" y="850" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">29</text>
+<text x="458" y="850" font-size="12" fill="#7d8590" text-anchor="end">0</text>
+<text x="520" y="850" font-size="12" fill="#3fb950" text-anchor="end">+14k</text>
+<text x="602" y="850" font-size="12" fill="#9198a1" text-anchor="end">Dec 2025</text>
 <text x="642" y="850" font-size="12" fill="#9198a1" text-anchor="end">0</text>
 <text x="690" y="850" font-size="12" fill="#9198a1" text-anchor="end">0</text>
 <text x="714" y="850" font-size="12" fill="#7d8590">-</text>
@@ -381,10 +381,10 @@
 <text x="218" y="878" font-size="11" fill="#d29922" font-weight="500" text-anchor="middle">Off Track</text>
 <circle cx="276" cy="874" r="4" fill="#4a8fe0"/>
 <text x="286" y="878" font-size="12" fill="#9198a1">TypeScript</text>
-<text x="408" y="878" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">10</text>
-<text x="468" y="878" font-size="12" fill="#7d8590" text-anchor="end">0</text>
-<text x="534" y="878" font-size="12" fill="#3fb950" text-anchor="end">+9k</text>
-<text x="598" y="878" font-size="12" fill="#f85149" text-anchor="end">−760</text>
+<text x="400" y="878" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">10</text>
+<text x="458" y="878" font-size="12" fill="#7d8590" text-anchor="end">0</text>
+<text x="520" y="878" font-size="12" fill="#3fb950" text-anchor="end">+9k</text>
+<text x="602" y="878" font-size="12" fill="#9198a1" text-anchor="end">Jul 2026</text>
 <text x="642" y="878" font-size="12" fill="#9198a1" text-anchor="end">0</text>
 <text x="690" y="878" font-size="12" fill="#9198a1" text-anchor="end">0</text>
 <text x="714" y="878" font-size="12" fill="#7d8590">-</text>
@@ -397,10 +397,10 @@
 <text x="218" y="906" font-size="11" fill="#9198a1" font-weight="500" text-anchor="middle">Stable</text>
 <circle cx="276" cy="902" r="4" fill="#e8c547"/>
 <text x="286" y="906" font-size="12" fill="#9198a1">JavaScript</text>
-<text x="408" y="906" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">10</text>
-<text x="468" y="906" font-size="12" fill="#7d8590" text-anchor="end">0</text>
-<text x="534" y="906" font-size="12" fill="#3fb950" text-anchor="end">+9.8k</text>
-<text x="598" y="906" font-size="12" fill="#f85149" text-anchor="end">−1.2k</text>
+<text x="400" y="906" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">10</text>
+<text x="458" y="906" font-size="12" fill="#7d8590" text-anchor="end">0</text>
+<text x="520" y="906" font-size="12" fill="#3fb950" text-anchor="end">+9.8k</text>
+<text x="602" y="906" font-size="12" fill="#9198a1" text-anchor="end">Jul 2026</text>
 <text x="642" y="906" font-size="12" fill="#9198a1" text-anchor="end">0</text>
 <text x="690" y="906" font-size="12" fill="#9198a1" text-anchor="end">0</text>
 <text x="714" y="906" font-size="12" fill="#7d8590">-</text>
@@ -411,10 +411,10 @@
 <text x="218" y="934" font-size="11" fill="#4493f8" font-weight="500" text-anchor="middle">Production</text>
 <circle cx="276" cy="930" r="4" fill="#f5d547"/>
 <text x="286" y="934" font-size="12" fill="#9198a1">Python</text>
-<text x="408" y="934" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">20</text>
-<text x="468" y="934" font-size="12" fill="#7d8590" text-anchor="end">0</text>
-<text x="534" y="934" font-size="12" fill="#3fb950" text-anchor="end">+3.7k</text>
-<text x="598" y="934" font-size="12" fill="#f85149" text-anchor="end">−99</text>
+<text x="400" y="934" font-size="12" fill="#e6edf3" font-weight="500" text-anchor="end">20</text>
+<text x="458" y="934" font-size="12" fill="#7d8590" text-anchor="end">0</text>
+<text x="520" y="934" font-size="12" fill="#3fb950" text-anchor="end">+3.7k</text>
+<text x="602" y="934" font-size="12" fill="#9198a1" text-anchor="end">Jul 2026</text>
 <text x="642" y="934" font-size="12" fill="#9198a1" text-anchor="end">0</text>
 <text x="690" y="934" font-size="12" fill="#9198a1" text-anchor="end">7</text>
 <circle cx="718" cy="930" r="3.5" fill="#3fb950"/>
