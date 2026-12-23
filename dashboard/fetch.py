@@ -121,7 +121,7 @@ def _history(gh, owner, name, author):
             return
         hist = ref['target']['history']
         for c in hist['nodes']:
-            if c['parents']['totalCount'] == 1:  # merge commits repeat work already counted
+            if c['parents']['totalCount'] < 2:  # merge commits repeat work already counted; a first commit has none
                 yield c
         if not hist['pageInfo']['hasNextPage']:
             return
