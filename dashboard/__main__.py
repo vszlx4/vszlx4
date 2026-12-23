@@ -1,5 +1,5 @@
 """
-python -m dashboard   (env: ACCESS_TOKEN, USER_NAME)
+python -m dashboard   (env: ACCESS_TOKEN, a token of the account the dashboard describes)
 
 Fetches GitHub data into .cache/data, computes the metrics and writes dashboard-dark.svg and dashboard-light.svg.
 If anything fails, the previous images are left untouched, so a bad run never publishes a broken one. Every run writes
@@ -17,10 +17,10 @@ OUTPUT = os.path.join(ROOT, 'dashboard-{}.svg')
 
 
 def main():
-    token, login = os.environ.get('ACCESS_TOKEN'), os.environ.get('USER_NAME')
-    if not token or not login:
-        sys.exit('ACCESS_TOKEN and USER_NAME must be set.')
-    fetch.collect(token, login, DATA, FILES_CACHE)
+    token = os.environ.get('ACCESS_TOKEN')
+    if not token:
+        sys.exit('ACCESS_TOKEN must be set.')
+    fetch.collect(token, DATA, FILES_CACHE)
     data = metrics.build(DATA)
     svgs = {theme: render.render(data, theme) for theme in render.THEMES}  # render both before writing either
     for theme, svg in svgs.items():

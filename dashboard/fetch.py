@@ -111,7 +111,7 @@ def _dump(path, obj):
         json.dump(obj, f)
 
 
-def collect(token, login, out_dir, files_cache):
+def collect(token, out_dir, files_cache):
     os.makedirs(out_dir, exist_ok=True)
     gh = GitHub(token)
     try:
@@ -124,8 +124,9 @@ def collect(token, login, out_dir, files_cache):
     else:  # version 1 was a bare map that stopped at the first page of files: refetch lists that filled it
         cache = {k: v for k, v in stored.items() if len(v) != PAGE_FILES}
 
-    user = gh.graphql('query($l: String!) { user(login: $l) { id createdAt } }', {'l': login})['user']
-    user_id = user['id']
+    # The account is the token's owner, read fresh each run, so a renamed account needs no configuration change.
+    user = gh.graphql('query { viewer { login id createdAt } }', {})['viewer']
+    login, user_id = user['login'], user['id']
     _dump(os.path.join(out_dir, 'user.json'), {'login': login, 'created_at': user['createdAt']})
     # Nothing is read from the profile repository (it holds this dashboard) or from archived repositories.
     profile = '{0}/{0}'.format(login).lower()
@@ -204,4 +205,4 @@ def collect(token, login, out_dir, files_cache):
 
 
 if __name__ == '__main__':
-    collect(os.environ['ACCESS_TOKEN'], os.environ['USER_NAME'], sys.argv[1], sys.argv[2])
+    collect(os.environ['ACCESS_TOKEN'], sys.argv[1], sys.argv[2])
