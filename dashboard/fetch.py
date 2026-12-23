@@ -22,12 +22,12 @@ PAGE_FILES = 300  # GitHub lists at most this many files per page of a commit
 CACHE_VERSION = 2  # 2: file lists span every page of a commit
 
 HISTORY = '''
-query($owner: String!, $name: String!, $id: ID!, $cursor: String) {
+query($owner: String!, $name: String!, $author: CommitAuthor!, $cursor: String) {
   repository(owner: $owner, name: $name) {
     defaultBranchRef {
       target {
         ... on Commit {
-          history(first: 100, after: $cursor, author: {id: $id}) {
+          history(first: 100, after: $cursor, author: $author) {
             pageInfo { hasNextPage endCursor }
             nodes { oid messageHeadline additions deletions author { date } parents { totalCount } }
           }
@@ -111,6 +111,35 @@ def _dump(path, obj):
         json.dump(obj, f)
 
 
+def _history(gh, owner, name, author):
+    """Every non-merge commit on the default branch that matches the author filter."""
+    cursor = None
+    while True:
+        data = gh.graphql(HISTORY, {'owner': owner, 'name': name, 'author': author, 'cursor': cursor})
+        ref = (data.get('repository') or {}).get('defaultBranchRef')
+        if not ref:
+            return
+        hist = ref['target']['history']
+        for c in hist['nodes']:
+            if c['parents']['totalCount'] == 1:  # merge commits repeat work already counted
+                yield c
+        if not hist['pageInfo']['hasNextPage']:
+            return
+        cursor = hist['pageInfo']['endCursor']
+
+
+def extra_emails():
+    """Further author addresses that count as the account's own, from the EXTRA_AUTHOR_EMAILS secret (comma-separated).
+
+    They are masked in the Actions log and never written anywhere: matching happens in the API query only.
+    """
+    emails = sorted({e.strip() for e in os.environ.get('EXTRA_AUTHOR_EMAILS', '').split(',') if e.strip()})
+    if os.environ.get('GITHUB_ACTIONS'):
+        for e in emails:
+            print('::add-mask::' + e, flush=True)
+    return emails
+
+
 def collect(token, out_dir, files_cache):
     os.makedirs(out_dir, exist_ok=True)
     gh = GitHub(token)
@@ -135,24 +164,23 @@ def collect(token, out_dir, files_cache):
     _dump(os.path.join(out_dir, 'repos.json'), repos)
     print('{} repositories'.format(len(repos)), flush=True)
 
+    # Commits by the account, plus, in repositories it owns, commits by its extra addresses (shared addresses such
+    # as a bot's must not pull in other people's commits from repositories the account only collaborates on).
+    emails = extra_emails()
     commits, budget = [], FILES_PER_RUN
     for r in repos:
         owner, name = r['full_name'].split('/', 1)
-        cursor, n = None, 0
-        while True:
+        authors = [{'id': user_id}] + ([{'emails': emails}] if emails and owner.lower() == login.lower() else [])
+        seen, n = set(), 0
+        for author in authors:
             try:
-                data = gh.graphql(HISTORY, {'owner': owner, 'name': name, 'id': user_id, 'cursor': cursor})
+                found = [c for c in _history(gh, owner, name, author) if c['oid'] not in seen]
             except RuntimeError as e:
                 print('  skipped a repository: {}'.format(e), flush=True)
                 break
-            ref = (data.get('repository') or {}).get('defaultBranchRef')
-            if not ref:
-                break
-            hist = ref['target']['history']
-            for c in hist['nodes']:
-                if c['parents']['totalCount'] > 1:
-                    continue  # merge commits repeat work already counted
+            for c in found:
                 oid = c['oid']
+                seen.add(oid)
                 if oid in cache and not cache[oid] and c['additions'] + c['deletions']:
                     del cache[oid]  # a failed lookup, not an empty commit
                 if oid not in cache and budget > 0:
@@ -165,9 +193,6 @@ def collect(token, out_dir, files_cache):
                 commits.append(dict(repo=name, sha=oid, date=c['author']['date'], subject=c['messageHeadline'], signed=False,
                                     additions=c['additions'], deletions=c['deletions'], files=cache.get(oid, [])))
                 n += 1
-            if not hist['pageInfo']['hasNextPage']:
-                break
-            cursor = hist['pageInfo']['endCursor']
         if n:
             print('  {}: {} commits'.format('private' if r.get('private') else r['full_name'], n), flush=True)
     _dump(os.path.join(out_dir, 'commits.json'), commits)
