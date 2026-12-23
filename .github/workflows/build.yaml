@@ -41,6 +41,8 @@ jobs:
       - name: Build dashboard
         env:
           ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
+          # Optional: further author addresses of yours, comma-separated; kept only in the secret, masked in the log.
+          EXTRA_AUTHOR_EMAILS: ${{ secrets.EXTRA_AUTHOR_EMAILS }}
         run: python -m dashboard
 
       - name: Commit dashboard
