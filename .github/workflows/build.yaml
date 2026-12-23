@@ -41,7 +41,6 @@ jobs:
       - name: Build dashboard
         env:
           ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
-          USER_NAME: ${{ secrets.USER_NAME }}
         run: python -m dashboard
 
       - name: Commit dashboard
